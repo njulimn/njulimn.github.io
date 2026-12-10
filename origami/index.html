@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>Origami: 80B MoE Decoding at 20+ Tokens/s on Smartphones and Beyond</title>
+  <style>
+    :root {
+      --navy: #21568A;
+      --navy-dark: #163C63;
+      --navy-soft: #EBF2FA;
+      --teal: #3B7A67;
+      --teal-soft: #EAF4F0;
+      --ink: #1F2328;
+      --muted: #57606A;
+      --border: #DCE2E8;
+      --bg: #F7F9FC;
+      --card: #FFFFFF;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(22, 60, 99, 0.07);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Inter", Roboto, "Helvetica Neue", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 22px;
+    }
+
+    /* Hero */
+    header.hero {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F6FC 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 52px 0 42px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--navy-soft);
+      border: 1px solid #C9DCF0;
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    h1 {
+      font-size: clamp(26px, 3.6vw, 40px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #0F2236;
+      max-width: 900px;
+      margin: 0 auto 18px;
+    }
+
+    .authors {
+      font-size: 15.5px;
+      color: var(--ink);
+      line-height: 1.7;
+      max-width: 820px;
+      margin: 0 auto 8px;
+    }
+
+    .authors sup { font-size: 0.7em; color: var(--navy); font-weight: 600; }
+
+    .affiliations {
+      font-size: 14px;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .affiliations span { margin: 0 10px; white-space: nowrap; }
+
+    .corresp {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      text-decoration: none;
+      border-color: var(--navy);
+      color: var(--navy);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(33, 86, 138, 0.12);
+    }
+
+    .btn.primary {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .btn.primary:hover {
+      background: var(--navy-dark);
+      color: #FFFFFF;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 14px;
+      box-shadow: 0 2px 10px rgba(15, 34, 54, 0.04);
+    }
+
+    .kpi-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .kpi-val.teal { color: var(--teal); }
+
+    .kpi-label {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      line-height: 1.35;
+    }
+
+    /* Sections */
+    section {
+      padding: 46px 0;
+    }
+
+    section.alt {
+      background: #FFFFFF;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    h2 {
+      font-size: 24px;
+      font-weight: 750;
+      letter-spacing: -0.015em;
+      color: #0F2236;
+      margin-bottom: 10px;
+    }
+
+    .section-sub {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 24px;
+      max-width: 780px;
+    }
+
+    /* Demo Showcase */
+    .demo-layout {
+      display: grid;
+      grid-template-columns: 330px 1fr;
+      gap: 34px;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .phone-frame {
+      background: #10141A;
+      border-radius: 34px;
+      padding: 11px;
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.24), inset 0 0 0 2px #2D3542;
+      position: relative;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .phone-notch {
+      width: 82px;
+      height: 14px;
+      background: #10141A;
+      border-radius: 0 0 12px 12px;
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+    }
+
+    .phone-screen {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #000;
+      aspect-ratio: 1120 / 1704;
+    }
+
+    .phone-screen video {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .video-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-top: 14px;
+      justify-content: center;
+    }
+
+    .ctrl-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .ctrl-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .demo-info h3 {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0F2236;
+      margin-bottom: 12px;
+    }
+
+    .demo-info p {
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 16px;
+    }
+
+    .highlight-list {
+      list-style: none;
+      display: grid;
+      gap: 11px;
+    }
+
+    .highlight-list li {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 14px;
+    }
+
+    .highlight-list strong { color: var(--navy-dark); }
+
+    /* Abstract card */
+    .abstract-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      border-radius: var(--radius);
+      padding: 24px 26px;
+      font-size: 15.2px;
+      color: #24292F;
+      box-shadow: 0 2px 12px rgba(15, 34, 54, 0.04);
+    }
+
+    .abstract-box p + p { margin-top: 12px; }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      padding: 8px 15px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: #FFFFFF;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tab-btn:hover { border-color: var(--navy); color: var(--navy); }
+
+    .tab-btn.active {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+    }
+
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .fig-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: 0 2px 12px rgba(15, 34, 54, 0.04);
+      text-align: center;
+    }
+
+    .fig-card img {
+      max-width: 100%;
+      max-height: 520px;
+      width: auto;
+      height: auto;
+      border-radius: 6px;
+      cursor: zoom-in;
+    }
+
+    .fig-caption {
+      margin-top: 14px;
+      font-size: 13.8px;
+      color: var(--muted);
+      text-align: left;
+      line-height: 1.55;
+    }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      text-align: right;
+    }
+
+    th, td {
+      padding: 8px 10px;
+      border-bottom: 1px solid #EAEEF2;
+    }
+
+    th {
+      font-weight: 700;
+      color: #0F2236;
+      background: #F6F8FB;
+      border-bottom: 2px solid var(--border);
+    }
+
+    th:first-child, td:first-child,
+    th:nth-child(2), td:nth-child(2) {
+      text-align: left;
+    }
+
+    tr.group-sep td { border-top: 2px solid #CFD7E0; }
+    tr.origami-row td {
+      background: var(--navy-soft);
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    /* BibTeX */
+    .bib-wrap {
+      position: relative;
+      background: #0F172A;
+      color: #E2E8F0;
+      border-radius: 12px;
+      padding: 20px 22px;
+      overflow-x: auto;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .copy-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: #1E293B;
+      color: #E2E8F0;
+      border: 1px solid #334155;
+      border-radius: 7px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover { background: #334155; }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      z-index: 999;
+      cursor: zoom-out;
+    }
+
+    .lightbox.open { display: flex; }
+
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      background: #FFFFFF;
+      padding: 12px;
+      border-radius: 10px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    footer {
+      padding: 28px 0 42px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 820px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .demo-layout { grid-template-columns: 1fr; padding: 20px; }
+      .phone-frame { max-width: 280px; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="container">
+    <div class="badge">Project Demo &middot; Preprint Preview</div>
+    <h1>Origami: 80B MoE Decoding at 20+ Tokens/s on Smartphones and Beyond</h1>
+    <div class="authors">
+      Siyuan Tong<sup>1</sup>, Meng Li<sup>1,*</sup>, Chengmeng Wang<sup>1</sup>, Xinchen Lin<sup>1</sup>, Mingxin Li<sup>1</sup>, Keran Li<sup>1</sup>,<br />
+      Haipeng Dai<sup>1</sup>, Lei Yuan<sup>1</sup>, Wei Wang<sup>1</sup>, Fan Wu<sup>2</sup>, Fu Xiao<sup>3</sup>, Guihai Chen<sup>1</sup>
+    </div>
+    <div class="affiliations">
+      <span><sup>1</sup>Nanjing University</span>
+      <span><sup>2</sup>Shanghai Jiao Tong University</span>
+      <span><sup>3</sup>Nanjing University of Posts and Telecommunications</span>
+    </div>
+    <div class="corresp">
+      <sup>*</sup>Corresponding author: Meng Li (<a href="mailto:meng@nju.edu.cn">meng@nju.edu.cn</a>)
+    </div>
+
+    <div class="btn-row">
+      <a class="btn primary" href="#demo">&#9654; Watch On-Device Demo</a>
+      <a class="btn" href="#method">Architecture</a>
+      <a class="btn" href="#results">Benchmarks</a>
+      <a class="btn" href="#bibtex">BibTeX</a>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-val">22.33 tok/s</div>
+        <div class="kpi-label">80B MoE mean decoding on OnePlus 15T (3 GiB cache)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">11.03 tok/s</div>
+        <div class="kpi-label">180B MoE mean decoding on a 16 GB phone (6 GiB cache)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val teal">1.32–1.63&times;</div>
+        <div class="kpi-label">Scheduling speedup on shared optimized operators</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val teal">&minus;30.9%</div>
+        <div class="kpi-label">Turn energy reduction vs. peak-clock execution</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="demo">
+  <div class="container">
+    <h2>On-Device Smartphone Demo</h2>
+    <p class="section-sub">
+      Real-time screen recording of Origami running 80B-scale sparse MoE decoding locally on a commodity 16 GB Android smartphone with bounded DRAM caching and direct-I/O flash streaming.
+    </p>
+
+    <div class="demo-layout">
+      <div>
+        <div class="phone-frame">
+          <div class="phone-notch"></div>
+          <div class="phone-screen">
+            <video id="demoVideo" controls autoplay muted loop playsinline preload="metadata">
+              <source src="assets/origami-demo.mp4" type="video/mp4" />
+              Your browser does not support HTML5 video.
+            </video>
+          </div>
+        </div>
+        <div class="video-controls">
+          <button class="ctrl-btn active" data-rate="1">1&times; Real-Time</button>
+          <button class="ctrl-btn" data-rate="1.5">1.5&times;</button>
+          <button class="ctrl-btn" data-rate="2">2&times;</button>
+          <button class="ctrl-btn" id="replayBtn">&#8635; Replay</button>
+        </div>
+      </div>
+
+      <div class="demo-info">
+        <h3>Interactive 80B MoE Decoding on a 16 GB Phone</h3>
+        <p>
+          Conventional mobile MoE runtimes serialize attention, routing, and expert execution—leaving CPU cores idle during batch-1 attention and capping serial 80B decoding at ~16 tokens/s even with an idealized 100% cache hit rate (and 5.07–5.35 tokens/s under streaming baselines with a 3 GiB cache).
+        </p>
+        <ul class="highlight-list">
+          <li><strong>Output Drafting:</strong> Starts DRAM-resident candidate experts on idle CPU cores using partial attention outputs while remaining attention units finish—zero redundant projection work.</li>
+          <li><strong>Cross-Layer Output Grafting:</strong> Reuses unweighted prior-layer expert outputs for gate-matched tail slots with single-hop, one-shot safeguards, skipping both flash reads and matrix multiplications.</li>
+          <li><strong>ActionBridge Recovery:</strong> A DRAM-resident <em>O</em>(1) path-conditioned low-rank bridge recovers multi-step accuracy (86.4% vs. 87.9% five-task mean on quantized 80B) and vanishes identically on exact steps.</li>
+          <li><strong>Thermal-Aware Frequency Control:</strong> A simulator-trained clock policy banks thermal headroom during prefill to sustain decoding speed and save up to 30.9% turn energy on fanless phones.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="abstract">
+  <div class="container">
+    <h2>Abstract</h2>
+    <div class="abstract-box">
+      <p>
+        Emerging mobile agents need 80B–180B sparse mixture-of-experts (MoE) models on device, yet their quantized weights (20.5–44.2 GB) exceed 16 GB smartphone DRAM and force frequent flash reads. Caching and prefetching hide part of the flash stall, but existing engines still serialize attention, routing, and expert execution, capping serial 80B decoding at about 16 tokens/s even under a 100% expert cache hit rate (and 5.07–5.35 tokens/s with a 3 GiB cache).
+      </p>
+      <p>
+        We present <strong>Origami</strong>, an Android inference engine for interactive 80B–180B MoE decoding on commodity smartphones. Origami combines (1) <em>output drafting</em>, running resident candidate experts on idle CPU cores using partial attention outputs while the remaining units finish; (2) <em>cross-layer output grafting</em>, filling gate-matched tail slots with prior-layer outputs alongside lightweight <em>O</em>(1) path-conditioned low-rank compensation; (3) stage-specialized GPU prefill and preemptible asymmetric CPU lookup kernels; and (4) a simulator-trained frequency policy that limits prefill heat and sustained decoding energy.
+      </p>
+      <p>
+        We evaluate 30B, 80B, and 180B models across six benchmarks on three 16 GB smartphones. On OnePlus 15T, Origami averages 22.33 tokens/s at 80B (3 GiB cache) and 11.03 tokens/s at 180B (6 GiB), while 80B reaches 17.14 tokens/s on Dimensity and 9.70 tokens/s on Tensor. Under a shared operator substrate, drafting and grafting provide 1.32–1.63&times; speedups on OnePlus 15T. On the same quantized 80B checkpoint, five-task mean accuracy is 86.4% with Origami versus 87.9% with exact execution, and frequency control cuts turn energy by up to 30.9% relative to peak-clock execution.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="method">
+  <div class="container">
+    <h2>System Design</h2>
+    <p class="section-sub">Click any tab to inspect Origami's core mechanisms, or click a figure to zoom.</p>
+
+    <div class="tabs" data-tab-group="method">
+      <button class="tab-btn active" data-target="m-overview">Runtime Overview</button>
+      <button class="tab-btn" data-target="m-draft">Output Drafting</button>
+      <button class="tab-btn" data-target="m-graft">Cross-Layer Grafting</button>
+      <button class="tab-btn" data-target="m-bridge">ActionBridge Correction</button>
+    </div>
+
+    <div class="tab-panel active" id="m-overview">
+      <div class="fig-card">
+        <img src="assets/fig-overview.png" alt="Origami Runtime Overview" class="zoomable" />
+        <div class="fig-caption">
+          <strong>Runtime workflow.</strong> Origami coordinates a bounded pinned expert cache, a zero-copy alternating preceding-layer output pool, an overlap scheduler, stage-specialized GPU/CPU low-bit operators, and a background frequency controller daemon.
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="m-draft">
+      <div class="fig-card">
+        <img src="assets/fig-draft-overlap.png" alt="Attention-Expert Overlap" class="zoomable" />
+        <div class="fig-caption">
+          <strong>Intra-layer attention–expert overlap.</strong> Offline unit ordering places routing-critical attention units into an early prefix; column-wise <em>W<sub>O</sub></em> splitting emits full-width draft input <em>x<sub>d</sub></em> with zero recomputation so idle CPU cores evaluate resident candidates concurrently with the remaining units.
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="m-graft">
+      <div class="fig-card">
+        <img src="assets/fig-grafting.png" alt="Four-Tier Post-Gate Resolution" class="zoomable" />
+        <div class="fig-caption">
+          <strong>Four-tier post-gate slot resolution (P1–P4).</strong> Top-<em>k<sub>p</sub></em> head slots preserve exact expert identity; lower-ranked tail slots step from own-draft hits (P1) and probability-matched single-hop cross-layer reuse (P2, 0 I/O, 0 GEMV) to resident same-layer substitution (P3) and exact flash fallback (P4).
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="m-bridge">
+      <div class="fig-card">
+        <img src="assets/fig-bridge.png" alt="ActionBridge Low-Rank Compensation" class="zoomable" />
+        <div class="fig-caption">
+          <strong>Action-conditioned low-rank bridge.</strong> Raw slot outputs export to the reuse pool before scaling; a shared DRAM-resident <em>V–U</em> bottleneck with <em>O</em>(1) codebook lookups folds all <em>k</em> slot corrections into one projection and vanishes identically on exact steps.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="results">
+  <div class="container">
+    <h2>Evaluation Highlights</h2>
+    <p class="section-sub">Evaluated across OnePlus 15T (Snapdragon 8 Elite Gen 5), OnePlus Ace 6 Ultra (Dimensity 9500), and Google Pixel 10 Pro (Tensor G5) on 30B, 80B, and 180B MoE models.</p>
+
+    <div class="tabs" data-tab-group="results">
+      <button class="tab-btn active" data-target="r-e2e">End-to-End Speed</button>
+      <button class="tab-btn" data-target="r-acc">Accuracy Table</button>
+      <button class="tab-btn" data-target="r-ablation">Ablations</button>
+      <button class="tab-btn" data-target="r-thermal">Thermal &amp; Energy</button>
+    </div>
+
+    <div class="tab-panel active" id="r-e2e">
+      <div class="fig-card">
+        <img src="assets/fig-eval-e2e.png" alt="End-to-End Decoding Throughput" class="zoomable" />
+        <div class="fig-caption">
+          <strong>Six-benchmark decoding throughput on three 16 GB phones.</strong> On OnePlus 15T, Origami averages <strong>22.30 tok/s</strong> (30B), <strong>22.33 tok/s</strong> (80B, 3 GiB cache), and <strong>11.03 tok/s</strong> (180B, 6 GiB cache). On 80B, Dimensity reaches <strong>17.14 tok/s</strong> and Tensor reaches <strong>9.70 tok/s</strong>.
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="r-acc">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Model Scale</th>
+              <th>Configuration</th>
+              <th>MMLU [%]</th>
+              <th>ARC-C [%]</th>
+              <th>GSM8K [%]</th>
+              <th>HumanEval [%]</th>
+              <th>IFEval [%]</th>
+              <th>CNN/DM</th>
+              <th>Avg. 5-Task [%]</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Qwen3-30B-A3B</td><td>INT4 Exact</td><td>78.9</td><td>94.5</td><td>92.3</td><td>93.3</td><td>88.7</td><td>27.0</td><td>89.5</td></tr>
+            <tr><td></td><td>Mixed Exact</td><td>76.4</td><td>93.1</td><td>91.8</td><td>87.8</td><td>82.1</td><td>27.9</td><td>86.2</td></tr>
+            <tr><td></td><td>BigMoMo</td><td>75.8</td><td>92.7</td><td>41.5</td><td>10.4</td><td>54.2</td><td>25.6</td><td>54.9</td></tr>
+            <tr><td></td><td>SMoE</td><td>76.7</td><td>92.9</td><td>91.7</td><td>89.0</td><td>83.5</td><td>27.7</td><td>86.8</td></tr>
+            <tr><td></td><td>Origami w/o Post-Train</td><td>76.6</td><td>93.2</td><td>76.4</td><td>75.0</td><td>78.2</td><td>27.5</td><td>79.9</td></tr>
+            <tr class="origami-row"><td></td><td>Origami Full</td><td>76.7</td><td>93.1</td><td>87.0</td><td>86.4</td><td>79.3</td><td>28.4</td><td>84.5</td></tr>
+
+            <tr class="group-sep"><td>Qwen3-Next-80B-A3B</td><td>INT4 Exact</td><td>82.0</td><td>96.3</td><td>95.4</td><td>96.3</td><td>92.4</td><td>27.2</td><td>92.5</td></tr>
+            <tr><td></td><td>Mixed Exact</td><td>77.4</td><td>93.5</td><td>91.2</td><td>89.6</td><td>88.0</td><td>27.1</td><td>87.9</td></tr>
+            <tr><td></td><td>BigMoMo</td><td>74.7</td><td>96.8</td><td>36.9</td><td>3.7</td><td>37.3</td><td>24.2</td><td>49.9</td></tr>
+            <tr><td></td><td>SMoE</td><td>77.7</td><td>93.5</td><td>89.7</td><td>86.6</td><td>88.4</td><td>27.6</td><td>87.2</td></tr>
+            <tr><td></td><td>Origami w/o Post-Train</td><td>77.3</td><td>93.9</td><td>58.5</td><td>63.4</td><td>73.6</td><td>25.4</td><td>73.3</td></tr>
+            <tr class="origami-row"><td></td><td>Origami Full</td><td>77.4</td><td>93.9</td><td>88.4</td><td>87.8</td><td>84.3</td><td>27.8</td><td>86.4</td></tr>
+
+            <tr class="group-sep"><td>Qwen3.8-180B-A10B</td><td>INT4 Exact</td><td>86.8</td><td>97.4</td><td>92.4</td><td>97.0</td><td>89.7</td><td>28.7</td><td>92.7</td></tr>
+            <tr><td></td><td>Mixed Exact</td><td>84.1</td><td>97.3</td><td>95.5</td><td>94.5</td><td>87.6</td><td>27.8</td><td>91.8</td></tr>
+            <tr><td></td><td>BigMoMo</td><td>84.1</td><td>97.2</td><td>15.0</td><td>13.4</td><td>43.3</td><td>30.0</td><td>50.6</td></tr>
+            <tr><td></td><td>SMoE</td><td>83.7</td><td>97.4</td><td>93.9</td><td>94.5</td><td>87.3</td><td>28.7</td><td>91.4</td></tr>
+            <tr><td></td><td>Origami w/o Post-Train</td><td>83.9</td><td>97.3</td><td>73.4</td><td>68.9</td><td>79.1</td><td>28.1</td><td>80.5</td></tr>
+            <tr class="origami-row"><td></td><td>Origami Full</td><td>83.7</td><td>97.4</td><td>89.5</td><td>90.4</td><td>83.4</td><td>28.9</td><td>88.9</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="r-ablation">
+      <div class="fig-card">
+        <img src="assets/fig-eval-ablation.png" alt="Cumulative Ablation" class="zoomable" />
+        <div class="fig-caption">
+          <strong>Cumulative 80B ablations on OnePlus 15T.</strong> Starting from serial direct-I/O execution with the same optimized low-bit kernels (69.95 ms/tok), pre-routing, drafting, grafting, correction, and frequency control reduce TPOT to 47.88 ms/tok while cutting post-gate expert GEMVs from 10.00 to 3.18 per layer.
+        </div>
+      </div>
+    </div>
+
+    <div class="tab-panel" id="r-thermal">
+      <div class="fig-card">
+        <img src="assets/fig-eval-thermal.png" alt="Sustained Speed and Battery Energy" class="zoomable" />
+        <div class="fig-caption">
+          <strong>Sustained speed and turn energy across chipsets.</strong> Limiting prefill clocks starts decoding 34.9 &deg;C cooler than peak clocks, cutting throttling from 99.2% to 0.8% and saving 15.5–30.9% of turn energy across 64–512 generated tokens on Snapdragon (and up to 21.6% / 23.5% on Dimensity / Tensor).
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bibtex">
+  <div class="container">
+    <h2>BibTeX</h2>
+    <div class="bib-wrap">
+      <button class="copy-btn" id="copyBib">Copy</button>
+      <pre id="bibText">@misc{tong2026origami,
+  title  = {Origami: 80B MoE Decoding at 20+ Tokens/s on Smartphones and Beyond},
+  author = {Siyuan Tong and Meng Li and Chengmeng Wang and Xinchen Lin and Mingxin Li and Keran Li and Haipeng Dai and Lei Yuan and Wei Wang and Fan Wu and Fu Xiao and Guihai Chen},
+  year   = {2026},
+  note   = {Preprint}
+}</pre>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    Origami Project Demo Page &middot; Contact: <a href="mailto:meng@nju.edu.cn">meng@nju.edu.cn</a>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox">
+  <img id="lightboxImg" src="" alt="Enlarged figure" />
+</div>
+
+<script>
+  // Playback speed & replay controls
+  const video = document.getElementById("demoVideo");
+  document.querySelectorAll(".ctrl-btn[data-rate]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      video.playbackRate = parseFloat(btn.dataset.rate);
+      document.querySelectorAll(".ctrl-btn[data-rate]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+    });
+  });
+  document.getElementById("replayBtn").addEventListener("click", () => {
+    video.currentTime = 0;
+    video.play();
+  });
+
+  // Tab groups
+  document.querySelectorAll(".tabs").forEach((group) => {
+    const buttons = group.querySelectorAll(".tab-btn");
+    const ids = Array.from(buttons).map((b) => b.dataset.target);
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        buttons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        ids.forEach((id) => {
+          document.getElementById(id).classList.toggle("active", id === btn.dataset.target);
+        });
+      });
+    });
+  });
+
+  // Lightbox zoom
+  const lb = document.getElementById("lightbox");
+  const lbImg = document.getElementById("lightboxImg");
+  document.querySelectorAll(".zoomable").forEach((img) => {
+    img.addEventListener("click", () => {
+      lbImg.src = img.src;
+      lb.classList.add("open");
+    });
+  });
+  lb.addEventListener("click", () => lb.classList.remove("open"));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") lb.classList.remove("open");
+  });
+
+  // Copy BibTeX
+  const copyBtn = document.getElementById("copyBib");
+  copyBtn.addEventListener("click", async () => {
+    const text = document.getElementById("bibText").innerText;
+    try {
+      await navigator.clipboard.writeText(text);
+      copyBtn.textContent = "Copied!";
+      setTimeout(() => (copyBtn.textContent = "Copy"), 1800);
+    } catch {
+      copyBtn.textContent = "Select & Copy";
+    }
+  });
+</script>
+</body>
+</html>
