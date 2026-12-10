@@ -93,6 +93,7 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
           <ul class="architecture-modules">
             <li class="research-module">
               <h4>端侧原生架构与 MoE</h4>
+              <a class="module-work" href="origami/">Origami <span>· 80B+ Demo</span></a>
               <a class="module-work" href="publication.html">SMoE <span>· ISCA ’26</span></a>
             </li>
             <li class="research-module"><h4>蒸馏与对齐</h4></li>
@@ -138,6 +139,21 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
         </section>
       </div>
     </figure>
+  </section>
+
+  <section class="research-demo-section" aria-labelledby="demo-heading">
+    <header class="research-section-heading">
+      <h2 id="demo-heading">系统演示</h2>
+    </header>
+    <article class="research-demo-card">
+      <a class="research-demo-thumb" href="origami/" aria-label="查看 Origami 真机演示">
+        <img src="origami/assets/fig-overview.png" alt="Origami 运行时架构图" loading="lazy">
+      </a>
+      <div class="research-demo-body">
+        <h3 lang="en"><a href="origami/">Origami: 80B MoE Decoding at 20+ Tokens/s on Smartphones and Beyond</a></h3>
+        <p>16 GB 手机端侧 80B（22.3 tok/s）/ 180B（11.0 tok/s）稀疏 MoE 实时解码引擎。<a class="research-demo-link" href="origami/">查看真机演示 →</a></p>
+      </div>
+    </article>
   </section>
 </div>
 </main>

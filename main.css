@@ -245,7 +245,17 @@ td,th { padding:10px; border-bottom:1px solid var(--line); text-align:left; }
 .architecture-runtime { border-color:#beadc8; }
 .architecture-runtime .layer-heading { background:#f1ecf4; }
 .architecture-runtime .layer-index { color:var(--purple); }
+.research-demo-card { display:grid; grid-template-columns:168px minmax(0,1fr); gap:14px; align-items:center; padding:10px 12px; border:1px solid var(--line); background:#fff; }
+.research-demo-thumb { display:block; padding:4px; border:1px solid #eeebef; background:#fcfbfd; transition:border-color .15s ease; }
+.research-demo-thumb:hover { border-color:#beadc8; }
+.research-demo-thumb img { display:block; width:100%; height:auto; }
+.research-demo-body h3 { margin:0 0 4px; font-size:13.5px; line-height:1.4; }
+.research-demo-body h3 a { color:inherit; text-decoration:none; }
+.research-demo-body h3 a:hover { color:var(--purple); text-decoration:underline; }
+.research-demo-body p { margin:0; font-size:12.5px; color:var(--muted); line-height:1.55; }
+.research-demo-link { margin-left:6px; color:var(--purple); font-weight:500; white-space:nowrap; }
 @media (max-width:760px) {
+  .research-demo-card { grid-template-columns:120px minmax(0,1fr); gap:10px; }
   .research-page h1 { font-size:24px; }
   .research-intro .research-motto { font-size:16px; }
   .research-project-list { grid-template-columns:minmax(0,1fr); }
