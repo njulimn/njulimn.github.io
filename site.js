@@ -1,5 +1,27 @@
 /* Small, progressive enhancements; all content is readable without JavaScript. */
 (() => {
+  const player = document.querySelector('.demo-player');
+  if (player?.showModal) {
+    const video = player.querySelector('video');
+    document.querySelectorAll('.demo-links [data-video]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const title = link.closest('article').querySelector('h3').textContent;
+        player.querySelector('#demo-title').textContent = title;
+        player.querySelector('.demo-original').href = link.href;
+        video.setAttribute('aria-label', title);
+        video.src = link.dataset.video;
+        player.showModal();
+        video.play().catch(() => {}); // Native controls and the original page remain available.
+      });
+    });
+    player.addEventListener('close', () => {
+      video.removeAttribute('src');
+      video.load();
+    });
+  }
+
   const button = document.querySelector('.openbtn');
   const menu = document.querySelector('#layout-menu');
   if (!button || !menu) return;

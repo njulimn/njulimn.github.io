@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="main.css" type="text/css" />
+<link rel="stylesheet" href="main.css?v=3a1244ad53" type="text/css" />
 <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css">
 <title>Research · Meng Li · Nanjing University</title>
 <script type="text/x-mathjax-config">
 MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML" async></script>
-<script src="site.js" defer></script>
+<script src="site.js?v=caa4f2a2e7" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#layout-content">Skip to content</a>
@@ -43,7 +43,7 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
 <main id="layout-content" tabindex="-1">
 <div class="research-page" lang="zh">
   <header class="research-intro">
-    <h1>端侧智能体</h1>
+    <h1>端智能 <span lang="en">Edge Intelligence</span></h1>
     <p class="research-motto">以真实应用，衡量研究价值。</p>
   </header>
 
@@ -93,7 +93,7 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
           <ul class="architecture-modules">
             <li class="research-module">
               <h4>端侧原生架构与 MoE</h4>
-              <a class="module-work" href="origami/">Origami <span>· 80B+ Demo</span></a>
+              <a class="module-work" href="#origami">Origami <span>· Demo</span></a>
               <a class="module-work" href="publication.html">SMoE <span>· ISCA ’26</span></a>
             </li>
             <li class="research-module"><h4>蒸馏与对齐</h4></li>
@@ -112,6 +112,7 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
             <li class="research-module"><h4>运行时与调度</h4></li>
             <li class="research-module">
               <h4>检索与记忆</h4>
+              <a class="module-work" href="#morag">MoRAG <span>· ICLR ’27</span></a>
               <a class="module-work" href="https://arxiv.org/abs/2607.14661">SmartRAG <span>· Preprint</span></a>
             </li>
             <li class="research-module">
@@ -141,19 +142,36 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
     </figure>
   </section>
 
-  <section class="research-demo-section" aria-labelledby="demo-heading">
+  <section id="demos" aria-labelledby="demo-heading">
     <header class="research-section-heading">
-      <h2 id="demo-heading">系统演示</h2>
+      <h2 id="demo-heading" lang="en">On-Device Demos</h2>
     </header>
-    <article class="research-demo-card">
-      <a class="research-demo-thumb" href="origami/" aria-label="查看 Origami 真机演示">
-        <img src="origami/assets/fig-overview.png" alt="Origami 运行时架构图" loading="lazy">
-      </a>
-      <div class="research-demo-body">
-        <h3 lang="en"><a href="origami/">Origami: 80B MoE Decoding at 20+ Tokens/s on Smartphones and Beyond</a></h3>
-        <p>16 GB 手机端侧 80B（22.3 tok/s）/ 180B（11.0 tok/s）稀疏 MoE 实时解码引擎。<a class="research-demo-link" href="origami/">查看真机演示 →</a></p>
-      </div>
-    </article>
+    <div class="research-demos">
+      <article id="origami">
+        <h3>Origami <span>手机端大模型推理</span></h3>
+        <p>在 16 GB 内存的一加 15T 上运行 80B MoE 模型，平均解码速度达 22.3 tokens/s。</p>
+        <div class="demo-links">
+          <a href="origami/#demo" data-video="origami/assets/origami-demo.mp4" aria-label="播放 Origami 真机演示，32 秒">播放演示 <time datetime="PT32S">0:32</time></a>
+          <a href="origami/">项目主页</a>
+          <a href="https://mengmeng1993u-origami.static.hf.space/origami-preprint.pdf">论文</a>
+        </div>
+      </article>
+      <article id="morag">
+        <h3>MoRAG <span>端侧图检索增强生成</span></h3>
+        <p>在一加 15 上回答需要多步推理的问题，展示从识别实体、检索图谱到本地生成答案的全过程。</p>
+        <div class="demo-links">
+          <a href="https://anonymous.4open.science/r/MoRAG-31B4/morag-demo.mp4" data-video="https://anonymous.4open.science/api/repo/MoRAG-31B4/file/morag-demo.mp4?v=0" aria-label="播放 MoRAG 真机演示，39 秒">播放演示 <time datetime="PT39S">0:39</time></a>
+          <a href="https://anonymous.4open.science/r/MoRAG-31B4/">代码</a>
+          <a href="https://openreview.net/pdf?id=c8pOKbbPaZ">论文</a>
+          <a href="ppt/MoRAG-Songguo-Forum.pptx" download>讲稿</a>
+        </div>
+      </article>
+    </div>
+    <dialog class="demo-player" aria-labelledby="demo-title">
+      <form method="dialog"><strong id="demo-title"></strong><button autofocus>关闭</button></form>
+      <video controls playsinline></video>
+      <a class="demo-original">在原页面观看</a>
+    </dialog>
   </section>
 </div>
 </main>
@@ -162,7 +180,7 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
 <a class="footer-name" href="index.html">Meng Li <span lang="zh">· 李猛</span></a>
 <p>School of Computer Science · Nanjing University</p>
 <div id="footer-text">
-Updated September 28<sup>th</sup> 2026
+Updated December 17<sup>th</sup> 2026
 </div>
 </div>
 </footer>
