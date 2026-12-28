@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="main.css?v=2c36357248" type="text/css" />
+<link rel="stylesheet" href="main.css?v=dabff11c6a" type="text/css" />
 <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css">
 <title>Gold EXP Lab · Meng Li · Nanjing University</title>
 <script type="text/x-mathjax-config">
@@ -24,7 +24,134 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
 <header id="header-container">
 <div id="header">
 <a class="brand" href="index.html">
-<picture class="brand-mark"><source media="(prefers-reduced-motion: reduce)" srcset="images/goldexp-still.png?v=46"><img class="brand-logo" src="images/goldexp.svg?v=46" width="484" height="98" alt="Gold EXP Lab"></picture>
+<span class="brand-mark"><svg class="brand-logo" xmlns="http://www.w3.org/2000/svg" viewBox="-16 -11 484 98" role="img" aria-labelledby="title">
+  <title id="title">Gold EXP Lab</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #roller { animation: roll 6s linear infinite; }
+      .leg { animation: stride 1s linear infinite; }
+      .middle { animation-delay: -.5s; }
+      #shell { transform-origin: 0 -6px; animation: balance 1s ease-in-out infinite; }
+      #feelers { transform-origin: -16px -12px; animation: flick .5s ease-in-out infinite; }
+    }
+    /* Each stance sweeps 30 degrees in .5s, matching the top of the o. */
+    @keyframes roll { to { transform: rotate(-360deg); } }
+    @keyframes stride {
+      0%, 100% { transform: rotate(15deg) translateY(-21px) rotate(-50deg); }
+      50% { transform: rotate(-15deg) translateY(-21px) rotate(50deg); }
+      60% { transform: rotate(-15deg) translateY(-22.2px) rotate(49deg); }
+      75% { transform: rotate(0deg) translateY(-24px) rotate(0deg); }
+      90% { transform: rotate(15deg) translateY(-22.2px) rotate(-49deg); }
+    }
+    @keyframes balance {
+      0%, 100% { transform: translate(.6px, 0) rotate(-3deg); }
+      25% { transform: translate(-.7px, -1.15px) rotate(2deg); }
+      50% { transform: translate(-1px, 0) rotate(1deg); }
+      75% { transform: translate(0, -1.15px) rotate(-5deg); }
+    }
+    @keyframes flick {
+      0%, 100% { transform: rotate(-9deg); }
+      45% { transform: rotate(10deg); }
+    }
+  </style>
+  <defs>
+    <radialGradient id="violet">
+      <stop stop-color="#BA9BEC" stop-opacity="0.54"/>
+      <stop offset="48%" stop-color="#BA9BEC" stop-opacity="0.39"/>
+      <stop offset="100%" stop-color="#BA9BEC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="champagne">
+      <stop stop-color="#F7D981" stop-opacity="0.8"/>
+      <stop offset="52%" stop-color="#F7D981" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#F7D981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amber">
+      <stop stop-color="#EEA318" stop-opacity="0.53"/>
+      <stop offset="54%" stop-color="#EEA318" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#EEA318" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade-y" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset="15%" stop-color="white"/>
+      <stop offset="85%" stop-color="white"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="feather" maskUnits="userSpaceOnUse" x="-16" y="-11" width="430" height="98">
+      <rect x="-16" y="-11" width="430" height="98" fill="url(#fade-y)"/>
+    </mask>
+  </defs>
+  <g mask="url(#feather)" transform="translate(2 0) scale(1.125 1)">
+    <ellipse cx="248" cy="56" rx="164" ry="40" transform="rotate(-12 248 56)" fill="url(#violet)"/>
+    <ellipse cx="168" cy="35" rx="184" ry="39" transform="rotate(-12 168 35)" fill="url(#champagne)"/>
+    <ellipse cx="145" cy="30" rx="145" ry="31" transform="rotate(-14 145 30)" fill="url(#amber)"/>
+  </g>
+  <g id="lettering" transform="translate(8 24)" fill="#291B42" fill-rule="evenodd">
+    <path d="M42-14H13Q-6-14-6 6V22Q-6 42 13 42H44V9.5H18V18H34V33H15Q4 33 4 22V6Q4-5 15-5H36.5Z"/>
+    <path d="M102-14H111V42H102Z"/>
+    <path d="M153-14H162V42H134Q117 42 117 25V17Q117 0 134 0H153ZM135 8Q126 8 126 17.5V24.5Q126 34 135 34H153V8Z"/>
+  </g>
+  <g id="exp" fill="#291B42" fill-rule="evenodd" transform="translate(23 24)">
+    <path d="M169-14H208L202.5-5H179V9.5H207V18H179V33H207L201.5 42H169Z"/>
+    <path transform="translate(213 -14)" d="M0 0H11.8L26 20.5L40.2 0H52L32 27.5L53 56H40.5L26 35L11.5 56H-1L20 27.5Z"/>
+    <path transform="translate(270 -14)" d="M0 0H30Q48 0 48 17V21Q48 38 30 38H10V56H0ZM10 9V29H29Q38 29 38 21V17Q38 9 29 9Z"/>
+    <g id="lab" transform="translate(332 0) scale(.75)">
+      <path d="M0 0H10V47H36L31 56H0Z"/>
+      <path transform="translate(17 0)" d="M29 14H45Q61 14 61 29V56H37Q23 56 23 43Q23 30 37 30H51Q51 23 44 23H24ZM38 38Q33 38 33 43Q33 48 38 48H51V38Z"/>
+      <path d="M85 0H95V14H109Q126 14 126 31V39Q126 56 109 56H85ZM95 23V47H108Q116 47 116 39V31Q116 23 108 23Z"/>
+    </g>
+  </g>
+  <g transform="translate(81 45)">
+    <g id="roller" fill="none" stroke-width="8.6">
+      <circle r="16.7" stroke="#291B42"/>
+      <circle r="16.7" stroke="#EEA816" stroke-dasharray="10 95" transform="rotate(25)"/>
+    </g>
+  </g>
+  <g id="bug-flight">
+    <g transform="translate(81 45)">
+      <g id="bug-feet" fill="none" stroke="#291B42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <g transform="rotate(26)">
+          <g class="leg" transform="translate(0 -21)">
+            <path transform="rotate(-26)" d="M1 0H-1L-2-3.5L-1-9.5"/>
+          </g>
+        </g>
+        <g class="leg middle" transform="translate(0 -21)">
+          <path d="M1 0H-1L0-3L0-7"/>
+        </g>
+        <g transform="rotate(-26)">
+          <g class="leg" transform="translate(0 -21)">
+            <path transform="rotate(26)" d="M1 0H-1L2-3.5L1-9.5"/>
+          </g>
+        </g>
+      </g>
+    </g>
+    <g id="bug-wings" opacity="0" stroke="#73578F" stroke-width="1.4" fill="#E5D9FB">
+      <path d="M80 11C76-3 86-24 92-13S88 5 80 11Z"/>
+      <path d="M81 11C63 8 44-8 52-14S76-4 81 11Z"/>
+    </g>
+    <g id="ladybug" transform="translate(79 24.5) scale(-1.024 1.024)" fill="#291B42">
+      <g id="shell">
+        <path id="feelers" d="M-17-10Q-19-17-25-16M-14-12Q-14-20-19-22" fill="none" stroke="#291B42" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="M-13-2C-26-2-23-16-14-16L-7-15Q-4-5-13-2Z"/>
+        <circle cx="-17.6" cy="-9.7" r="1.8" fill="white"/>
+        <path d="M-14-6C-14-30 18-31 21-9Q22-2 2-2Q-14-2-14-6Z" fill="url(#shell-gold-violet)"/>
+        <path d="M-14-6Q-5-4 4-5Q15-5 21-9Q22-2 2-2Q-14-2-14-6Z"/>
+        <defs>
+          <linearGradient id="shell-gold-violet" gradientUnits="userSpaceOnUse" x1="11" y1="-22" x2="-4" y2="-7">
+            <stop stop-color="#FFE283"/>
+            <stop offset=".31" stop-color="#F6B519"/>
+            <stop offset=".46" stop-color="#FFCB55"/>
+            <stop offset=".62" stop-color="#C196EC"/>
+            <stop offset="1" stop-color="#8650BE"/>
+          </linearGradient>
+          <path id="heart" d="M0 5.6C-1.7 4-6 .8-6-2.1C-6-5.7-1.9-6.6 0-3.6C1.9-6.6 6-5.7 6-2.1C6 .8 1.7 4 0 5.6Z"/>
+        </defs>
+        <use href="#heart" transform="translate(-5.8 -11.8) rotate(-15) scale(.76)"/>
+        <use href="#heart" transform="translate(2 -18) rotate(6) scale(.67)"/>
+        <use href="#heart" transform="translate(11 -12.3) rotate(17) scale(.77)"/>
+      </g>
+    </g>
+  </g>
+</svg></span>
 <span class="brand-copy">
 <span class="brand-name" lang="zh">端智能研究小组</span>
 <span class="brand-tagline">Think <b>Unbound</b></span>
