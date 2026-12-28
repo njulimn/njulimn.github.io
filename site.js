@@ -3,11 +3,13 @@
   const player = document.querySelector('.demo-player');
   if (player?.showModal) {
     const video = player.querySelector('video');
-    document.querySelectorAll('.demo-links [data-video]').forEach(link => {
+    document.querySelectorAll('a[data-video]').forEach(link => {
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
-        const title = link.closest('article').querySelector('h3').textContent;
+        const title = link.dataset.title || link.closest('article').querySelector('h3').textContent;
+        const caption = player.querySelector('.demo-caption');
+        if (caption) caption.textContent = link.dataset.caption || '';
         player.querySelector('#demo-title').textContent = title;
         player.querySelector('.demo-original').href = link.href;
         video.setAttribute('aria-label', title);

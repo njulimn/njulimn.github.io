@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-16 -11 430 144" role="img" aria-labelledby="title">
+  <title id="title">Gold EXP.ai · 黄金体验</title>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #roller { animation: roll 6s linear infinite; }
+      .leg { animation: stride 1s linear infinite; }
+      .middle { animation-delay: -.5s; }
+      #shell { transform-origin: 0 -6px; animation: balance 1s ease-in-out infinite; }
+      #feelers { transform-origin: -16px -12px; animation: flick .5s ease-in-out infinite; }
+    }
+    /* Each stance sweeps 30 degrees in .5s, matching the top of the o. */
+    @keyframes roll { to { transform: rotate(-360deg); } }
+    @keyframes stride {
+      0%, 100% { transform: rotate(15deg) translateY(-21px) rotate(-50deg); }
+      50% { transform: rotate(-15deg) translateY(-21px) rotate(50deg); }
+      60% { transform: rotate(-15deg) translateY(-22.2px) rotate(49deg); }
+      75% { transform: rotate(0deg) translateY(-24px) rotate(0deg); }
+      90% { transform: rotate(15deg) translateY(-22.2px) rotate(-49deg); }
+    }
+    @keyframes balance {
+      0%, 100% { transform: translate(.6px, 0) rotate(-3deg); }
+      25% { transform: translate(-.7px, -1.15px) rotate(2deg); }
+      50% { transform: translate(-1px, 0) rotate(1deg); }
+      75% { transform: translate(0, -1.15px) rotate(-5deg); }
+    }
+    @keyframes flick {
+      0%, 100% { transform: rotate(-9deg); }
+      45% { transform: rotate(10deg); }
+    }
+  </style>
+  <defs>
+    <radialGradient id="violet">
+      <stop stop-color="#BA9BEC" stop-opacity="0.54"/>
+      <stop offset="48%" stop-color="#BA9BEC" stop-opacity="0.39"/>
+      <stop offset="100%" stop-color="#BA9BEC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="champagne">
+      <stop stop-color="#F7D981" stop-opacity="0.8"/>
+      <stop offset="52%" stop-color="#F7D981" stop-opacity="0.54"/>
+      <stop offset="100%" stop-color="#F7D981" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="amber">
+      <stop stop-color="#EEA318" stop-opacity="0.53"/>
+      <stop offset="54%" stop-color="#EEA318" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#EEA318" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fade-y" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="white" stop-opacity="0"/>
+      <stop offset="15%" stop-color="white"/>
+      <stop offset="85%" stop-color="white"/>
+      <stop offset="100%" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="feather" maskUnits="userSpaceOnUse" x="-16" y="-11" width="430" height="144">
+      <rect x="-16" y="-11" width="430" height="144" fill="url(#fade-y)"/>
+    </mask>
+  </defs>
+  <g mask="url(#feather)">
+    <ellipse cx="248" cy="77" rx="164" ry="51" transform="rotate(-16 248 77)" fill="url(#violet)"/>
+    <ellipse cx="168" cy="44" rx="184" ry="50" transform="rotate(-16 168 44)" fill="url(#champagne)"/>
+    <ellipse cx="145" cy="40" rx="145" ry="37" transform="rotate(-18 145 40)" fill="url(#amber)"/>
+  </g>
+  <g id="lettering" transform="translate(8 24)" fill="#291B42" fill-rule="evenodd">
+    <path d="M42-14H13Q-6-14-6 6V22Q-6 42 13 42H44V9.5H18V18H34V33H15Q4 33 4 22V6Q4-5 15-5H36.5Z"/>
+    <path d="M102-14H111V42H102Z"/>
+    <path d="M153-14H162V42H134Q117 42 117 25V17Q117 0 134 0H153ZM135 8Q126 8 126 17.5V24.5Q126 34 135 34H153V8Z"/>
+  </g>
+  <g id="exp" fill="#291B42" fill-rule="evenodd" transform="translate(23 24)">
+    <path d="M169-14H208L202.5-5H179V9.5H207V18H179V33H207L201.5 42H169Z"/>
+    <path transform="translate(213 -14)" d="M0 0H11.8L26 20.5L40.2 0H52L32 27.5L53 56H40.5L26 35L11.5 56H-1L20 27.5Z"/>
+    <path transform="translate(270 -14)" d="M0 0H30Q48 0 48 17V21Q48 38 30 38H10V56H0ZM10 9V29H29Q38 29 38 21V17Q38 9 29 9Z"/>
+    <g id="suffix" transform="translate(317 0) scale(.75)">
+      <circle cx="3" cy="47" r="9"/>
+      <path d="M29 14H45Q61 14 61 29V56H37Q23 56 23 43Q23 30 37 30H51Q51 23 44 23H24ZM38 38Q33 38 33 43Q33 48 38 48H51V38Z"/>
+      <path d="M68 14H78V56H68ZM68 0H80L77 9H68Z"/>
+    </g>
+  </g>
+  <g transform="translate(81 45)">
+    <g id="roller" fill="none" stroke-width="8.6">
+      <circle r="16.7" stroke="#291B42"/>
+      <circle r="16.7" stroke="#EEA816" stroke-dasharray="10 95" transform="rotate(25)"/>
+    </g>
+    <g fill="none" stroke="#291B42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <g transform="rotate(26)">
+        <g class="leg" transform="translate(0 -21)">
+          <path transform="rotate(-26)" d="M1 0H-1L-2-3.5L-1-9.5"/>
+        </g>
+      </g>
+      <g class="leg middle" transform="translate(0 -21)">
+        <path d="M1 0H-1L0-3L0-7"/>
+      </g>
+      <g transform="rotate(-26)">
+        <g class="leg" transform="translate(0 -21)">
+          <path transform="rotate(26)" d="M1 0H-1L2-3.5L1-9.5"/>
+        </g>
+      </g>
+    </g>
+  </g>
+  <g id="ladybug" transform="translate(79 24.5) scale(-1.024 1.024)" fill="#291B42">
+    <g id="shell">
+      <path id="feelers" d="M-17-10Q-19-17-25-16M-14-12Q-14-20-19-22" fill="none" stroke="#291B42" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M-13-2C-26-2-23-16-14-16L-7-15Q-4-5-13-2Z"/>
+      <circle cx="-17.6" cy="-9.7" r="1.8" fill="white"/>
+      <path d="M-14-6C-14-30 18-31 21-9Q22-2 2-2Q-14-2-14-6Z" fill="#F6B519"/>
+      <path d="M-14-6Q-5-4 4-5Q15-5 21-9Q22-2 2-2Q-14-2-14-6Z"/>
+      <defs>
+        <path id="heart" d="M0 5.6C-1.7 4-6 .8-6-2.1C-6-5.7-1.9-6.6 0-3.6C1.9-6.6 6-5.7 6-2.1C6 .8 1.7 4 0 5.6Z"/>
+      </defs>
+      <use href="#heart" transform="translate(-5.8 -11.8) rotate(-15) scale(.76)"/>
+      <use href="#heart" transform="translate(2 -18) rotate(6) scale(.67)"/>
+      <use href="#heart" transform="translate(11 -12.3) rotate(17) scale(.77)"/>
+    </g>
+  </g>
+  <g id="chinese" aria-label="黄金体验" transform="translate(82.9 82) scale(.9)" fill="#493263" fill-rule="evenodd">
+    <path d="M2 4H13.5V0H17.7V4H30.3V0H34.5V4H46L44 7.5H34.5V11.5H48L46 15H26V18.5H43V35H5V18.5H22V15H0V11.5H13.5V7.5H2ZM17.7 7.5V11.5H30.3V7.5ZM9.2 21.8V25H22V21.8ZM26 21.8V25H38.8V21.8ZM9.2 28.3V31.7H22V28.3ZM26 28.3V31.7H38.8V28.3ZM15 37H23L10 44H1ZM25 37H33L47 44H38Z"/>
+    <path transform="translate(70)" d="M0 14L21 0H27L48 14V19L24 4L0 19ZM10 15H38L36 18.8H26.2V24H45L43 27.8H26.2V39H47L45 43H1V39H21.8V27.8H3V24H21.8V18.8H10ZM7 30H12L16.5 37H11.5ZM36 30H41L36.5 37H31.5Z"/>
+    <path transform="translate(140)" d="M12 0H17L10.5 12V44H6.2V20L0 28V21ZM15 10H29.3V0H33.7V10H48L46 14H37Q41 25 48 31V37Q38 30 33.7 16V33.5H41V37.3H33.7V44H29.3V37.3H22V33.5H29.3V16Q25 30 14 37V31Q21 25 25.5 14H15Z"/>
+    <path transform="translate(210)" d="M1 2H17L15 20H19L17 39Q16.5 44 11 44H6L4 40H10.5Q12.6 40 12.8 38L14.1 24H1L3 9H7L5.4 20H11L12.5 6H1ZM0 31L11 28V32L0 35ZM19 13L31 0H36L48 13V19L33.5 4L19 19ZM25 16H42L40 20H25ZM21 24H25.3L28.5 36H24.2ZM29.5 23H33.8L36.5 34H32.2ZM43.5 23H48L42 39H48L46 43H19V39H37.5Z"/>
+  </g>
+</svg>

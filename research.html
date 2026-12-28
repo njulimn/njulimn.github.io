@@ -5,26 +5,38 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Meng Li, Assistant Professor at Nanjing University. Research on on-device agents, foundation models, agent harness, and data systems.">
 <meta name="theme-color" content="#fdfcfb">
-<link rel="icon" type="image/png" href="images/lands-probee-v1.png">
+<link rel="icon" type="image/svg+xml" href="images/goldexp-mark.svg?v=11">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="main.css?v=3a1244ad53" type="text/css" />
+<link rel="stylesheet" href="main.css?v=c05bd3ec17" type="text/css" />
 <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css">
-<title>Research · Meng Li · Nanjing University</title>
+<title>Gold Experience Research Program · Meng Li · Nanjing University</title>
 <script type="text/x-mathjax-config">
 MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML" async></script>
-<script src="site.js?v=caa4f2a2e7" defer></script>
+<script src="site.js?v=aad7beaa8c" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#layout-content">Skip to content</a>
 <div id="main-container">
 <header id="header-container">
 <div id="header">
-<a class="brand" href="index.html"><span class="brand-mark"><img class="brand-logo" src="images/lands-probee-v1.png" width="2048" height="768" alt="ProBee"></span><span class="brand-copy"><span class="brand-name" lang="zh">端智能研究小组</span><span class="brand-parent" lang="zh">LANDS（先进网络与数据科学研究组）</span></span></a>
-<span class="header-affiliation">Nanjing University</span>
+<a class="brand" href="index.html">
+<picture class="brand-mark"><source media="(prefers-reduced-motion: reduce)" srcset="images/goldexp-still.png?v=43"><img class="brand-logo" src="images/goldexp.svg?v=43" width="430" height="144" alt="Gold EXP.ai 黄金体验"></picture>
+<span class="brand-copy">
+<span class="brand-name" lang="zh">端智能研究小组</span>
+<span class="brand-tagline">Think <b>Unbound</b></span>
+</span>
+</a>
+<span class="header-affiliation">
+<img src="images/lands-logo-transparent.png" width="2146" height="732" alt="LANDS">
+<span class="brand-copy">
+<span class="brand-parent" lang="zh">先进网络与数据科学研究组</span>
+<span>Nanjing University</span>
+</span>
+</span>
 <button class="openbtn" type="button" aria-expanded="false" aria-controls="layout-menu">Menu <span aria-hidden="true">☰</span></button>
 </div>
 </header>
@@ -41,102 +53,103 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
 </div>
 <div id="layout-content-container">
 <main id="layout-content" tabindex="-1">
-<div class="research-page" lang="zh">
+<div class="research-page" lang="en">
   <header class="research-intro">
-    <h1>端智能 <span lang="en">Edge Intelligence</span></h1>
-    <p class="research-motto">以真实应用，衡量研究价值。</p>
+    <h1 class="program-title">
+      <span class="bug-perch" aria-hidden="true">
+        <svg class="goldexp-bug" viewBox="-27 -27 54 33" focusable="false">
+          <g transform="scale(-1 1)" fill="#291b42">
+            <g fill="none" stroke="#291b42" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path class="bug-legs" d="M-8-5l-4 6v4h-2 M9-5l4 6v4h2"/>
+              <path class="bug-legs" d="M1-4L0 1v4h-2"/>
+            </g>
+            <use href="images/goldexp.svg?v=43#shell"/>
+          </g>
+        </svg>
+      </span><strong>Gold Experience</strong> <span class="program-label">Research Program</span>
+    </h1>
+    <script src="goldexp.js?v=e472c6fe45" defer></script>
+    <p class="research-motto">Advancing Edge Intelligence</p>
   </header>
-
-  <section class="research-collaboration" aria-labelledby="collaboration-heading">
-    <div>
-      <h2 id="collaboration-heading">从研究原型到实际应用</h2>
-      <p>欢迎围绕真实设备与业务场景开展联合研究。</p>
-    </div>
-  </section>
 
   <section class="research-projects" aria-labelledby="projects-heading">
     <header class="research-section-heading">
-      <h2 id="projects-heading">目前主要研究内容</h2>
+      <h2 id="projects-heading">Research Areas</h2>
+      <a class="demo-jump" href="#demos">On-device demos <span aria-hidden="true">↓</span></a>
     </header>
     <ol class="research-project-list">
-      <li class="research-project" id="project-device-native">
-        <div class="project-heading"><span class="project-index" aria-hidden="true">01</span><h3>端侧原生模型架构 <span class="project-alias" lang="en">Device-Native Model Architectures</span></h3></div>
-        <p>面向内存、带宽与能耗约束，协同设计端侧模型结构与推理方法。</p>
+      <li class="research-project" id="project-mobile-agent-os">
+        <div class="project-heading"><span class="project-index" aria-hidden="true">01</span><h3>Mobile Agent OS</h3></div>
+        <p>Manage resources, permissions, and task recovery across mobile apps.</p>
       </li>
-      <li class="research-project" id="project-vibe-infra">
-        <div class="project-heading"><span class="project-index" aria-hidden="true">02</span><h3>训练与推理架构生成 <span class="project-alias" lang="en">Vibe Infra</span></h3></div>
-        <p>以硬件与模型为输入，由 Agent 自动构建专用训练和推理架构。</p>
+      <li class="research-project" id="project-device-native">
+        <div class="project-heading"><span class="project-index" aria-hidden="true">02</span><h3>Device-Native Foundation Models</h3></div>
+        <p>Design models and inference algorithms together to reduce memory traffic.</p>
       </li>
       <li class="research-project" id="project-agent-memory">
-        <div class="project-heading"><span class="project-index" aria-hidden="true">03</span><h3>端侧记忆 <span class="project-alias" lang="en">On-Device Memory</span></h3></div>
-        <p>构建可检索、可更新、可遗忘的本地记忆，支持智能体持续个性化。</p>
+        <div class="project-heading"><span class="project-index" aria-hidden="true">03</span><h3>Lifelong Agent Memory</h3></div>
+        <p>Learn what to remember or forget as user preferences change.</p>
+      </li>
+      <li class="research-project" id="project-vibe-infra">
+        <div class="project-heading"><span class="project-index" aria-hidden="true">04</span><h3>AI-Driven Infrastructure</h3></div>
+        <p>Use agents to build training and inference systems for specific devices.</p>
       </li>
       <li class="research-project" id="project-multi-agent">
-        <div class="project-heading"><span class="project-index" aria-hidden="true">04</span><h3>智能体规模化协同 <span class="project-alias" lang="en">Agent Scaling</span></h3></div>
-        <p>研究 Agent 规模扩展下的协作机制，让任务能力随规模提升，同时控制通信与调度开销。</p>
+        <div class="project-heading"><span class="project-index" aria-hidden="true">05</span><h3>Multi-Agent Scaling</h3></div>
+        <p>Optimize how large groups of agents divide tasks and share information.</p>
       </li>
     </ol>
   </section>
 
   <section class="research-roadmap" aria-labelledby="roadmap-heading">
     <header class="research-section-heading">
-      <h2 id="roadmap-heading">技术路线</h2>
+      <h2 id="roadmap-heading">Technical Roadmap</h2>
     </header>
     <figure class="research-framework" aria-labelledby="roadmap-heading" aria-describedby="framework-caption">
       <figcaption id="framework-caption" class="framework-summary">
-        <span>手机 · 边缘设备 · 机器人</span>
-        <span>共同关注：时延、内存、能耗与隐私</span>
+        <span>Smartphones · Edge Devices · Robots</span>
+        <span>Latency · Memory · Energy · Privacy</span>
       </figcaption>
       <div class="architecture-stack">
         <section class="architecture-layer" aria-labelledby="foundation-layer">
-          <header class="layer-heading"><span class="layer-index" aria-hidden="true">01</span><h3 id="foundation-layer">模型训练与推理</h3></header>
-          <ul class="architecture-modules">
-            <li class="research-module">
-              <h4>端侧原生架构与 MoE</h4>
-              <a class="module-work" href="#origami">Origami <span>· Demo</span></a>
-              <a class="module-work" href="publication.html">SMoE <span>· ISCA ’26</span></a>
-            </li>
-            <li class="research-module"><h4>蒸馏与对齐</h4></li>
-            <li class="research-module">
-              <h4>持续学习</h4>
-              <a class="module-work" href="publication.html">VaLoRA <span>· EuroSys ’25</span></a>
-            </li>
-          </ul>
+          <h3 id="foundation-layer">Model Training and Inference</h3>
+          <div class="research-module">
+            <h4>Device-Native Architectures and MoE</h4>
+            <a href="#origami">Origami <span>· Demo</span></a>
+            <a href="https://doi.org/10.1109/ISCA66397.2026.00099">SMoE <span>· ISCA ’26</span></a>
+          </div>
+          <div class="research-module">
+            <h4>Continual Learning</h4>
+            <a href="https://doi.org/10.1145/3689031.3717472">VaLoRA <span>· EuroSys ’25</span></a>
+          </div>
+          <p class="layer-focus"><span>Open direction</span>Distillation and alignment</p>
         </section>
-
-        <div class="architecture-connection" aria-label="模型能力支撑系统"><span aria-hidden="true">→</span></div>
 
         <section class="architecture-layer architecture-runtime" aria-labelledby="runtime-layer">
-          <header class="layer-heading"><span class="layer-index" aria-hidden="true">02</span><h3 id="runtime-layer">端侧 Agent 系统</h3></header>
-          <ul class="architecture-modules">
-            <li class="research-module"><h4>运行时与调度</h4></li>
-            <li class="research-module">
-              <h4>检索与记忆</h4>
-              <a class="module-work" href="#morag">MoRAG <span>· ICLR ’27</span></a>
-              <a class="module-work" href="https://arxiv.org/abs/2607.14661">SmartRAG <span>· Preprint</span></a>
-            </li>
-            <li class="research-module">
-              <h4>工具访问</h4>
-              <a class="module-work" href="publication.html">MCP Gateway <span>· ATC ’26</span></a>
-            </li>
-          </ul>
+          <h3 id="runtime-layer">Mobile Agent OS</h3>
+          <div class="research-module">
+            <h4>Lifelong Memory</h4>
+            <a href="https://openreview.net/pdf?id=c8pOKbbPaZ">MoRAG <span>· ICLR ’27</span></a>
+            <a href="https://arxiv.org/abs/2607.14661">SmartRAG <span>· Preprint</span></a>
+          </div>
+          <div class="research-module">
+            <h4>Tool Access</h4>
+            <a href="https://doi.org/10.1145/3828523.3857007">MCP Gateway <span>· ATC ’26</span></a>
+          </div>
+          <p class="layer-focus"><span>Open direction</span>Runtime, scheduling and permissions</p>
         </section>
 
-        <div class="architecture-connection" aria-label="系统能力支撑应用"><span aria-hidden="true">→</span></div>
-
         <section class="architecture-layer" aria-labelledby="application-layer">
-          <header class="layer-heading"><span class="layer-index" aria-hidden="true">03</span><h3 id="application-layer">协同与应用</h3></header>
-          <ul class="architecture-modules">
-            <li class="research-module">
-              <h4>智能体规模化协同</h4>
-              <a class="module-work" href="publication.html">Quadruped Coordination <span>· CoRL ’26</span></a>
-            </li>
-            <li class="research-module">
-              <h4>情境感知与情感交互</h4>
-              <a class="module-work" href="publication.html">MobileOC <span>· UbiComp SRC ’26</span></a>
-            </li>
-            <li class="research-module"><h4>直播与实时交互</h4></li>
-          </ul>
+          <h3 id="application-layer">Coordination and Applications</h3>
+          <div class="research-module">
+            <h4>Large-Scale Agent Coordination</h4>
+            <a href="publication.html#quadruped-coordination">Quadruped Coordination <span>· CoRL ’26</span></a>
+          </div>
+          <div class="research-module">
+            <h4>Context Awareness and Affective Interaction</h4>
+            <a href="https://doi.org/10.1145/3798063.3837325">MobileOC <span>· UbiComp SRC ’26</span></a>
+          </div>
+          <p class="layer-focus"><span>Open direction</span>Intelligent real-time interaction</p>
         </section>
       </div>
     </figure>
@@ -144,33 +157,46 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
 
   <section id="demos" aria-labelledby="demo-heading">
     <header class="research-section-heading">
-      <h2 id="demo-heading" lang="en">On-Device Demos</h2>
+      <h2 id="demo-heading">On-Device Demos</h2>
     </header>
     <div class="research-demos">
       <article id="origami">
-        <h3>Origami <span>手机端大模型推理</span></h3>
-        <p>在 16 GB 内存的一加 15T 上运行 80B MoE 模型，平均解码速度达 22.3 tokens/s。</p>
-        <div class="demo-links">
-          <a href="origami/#demo" data-video="origami/assets/origami-demo.mp4" aria-label="播放 Origami 真机演示，32 秒">播放演示 <time datetime="PT32S">0:32</time></a>
-          <a href="origami/">项目主页</a>
-          <a href="https://mengmeng1993u-origami.static.hf.space/origami-preprint.pdf">论文</a>
+        <a class="demo-preview" href="origami/#demo" data-video="origami/assets/origami-demo.mp4" data-title="Origami" aria-label="Play the Origami demo, 32 seconds">
+          <img src="images/origami-demo.jpg" width="448" height="682" alt="">
+          <time datetime="PT32S">0:32</time>
+        </a>
+        <div class="demo-details">
+          <h3>Origami</h3>
+          <p class="demo-result"><strong>22.3 tokens/s</strong> average decoding speed</p>
+          <p>Origami runs an <strong>80B MoE</strong> model locally on a OnePlus&nbsp;15T with <strong>16&nbsp;GB of RAM</strong>, using a 3&nbsp;GiB expert cache.</p>
+          <div class="demo-links">
+            <a href="origami/">Project</a>
+            <a href="https://mengmeng1993u-origami.static.hf.space/origami-preprint.pdf">Paper</a>
+          </div>
         </div>
       </article>
       <article id="morag">
-        <h3>MoRAG <span>端侧图检索增强生成</span></h3>
-        <p>在一加 15 上回答需要多步推理的问题，展示从识别实体、检索图谱到本地生成答案的全过程。</p>
-        <div class="demo-links">
-          <a href="https://anonymous.4open.science/r/MoRAG-31B4/morag-demo.mp4" data-video="https://anonymous.4open.science/api/repo/MoRAG-31B4/file/morag-demo.mp4?v=0" aria-label="播放 MoRAG 真机演示，39 秒">播放演示 <time datetime="PT39S">0:39</time></a>
-          <a href="https://anonymous.4open.science/r/MoRAG-31B4/">代码</a>
-          <a href="https://openreview.net/pdf?id=c8pOKbbPaZ">论文</a>
-          <a href="ppt/MoRAG-Songguo-Forum.pptx" download>讲稿</a>
+        <a class="demo-preview" href="https://anonymous.4open.science/r/MoRAG-31B4/morag-demo.mp4" data-video="videos/morag-demo.mp4" data-title="MoRAG" data-caption="Accelerated excerpt" aria-label="Play the MoRAG demo, 31 seconds, accelerated excerpt">
+          <img src="images/morag-demo.jpg" width="448" height="976" alt="">
+          <time datetime="PT31S">0:31</time>
+        </a>
+        <div class="demo-details">
+          <h3>MoRAG</h3>
+          <p class="demo-result"><strong>13.77×</strong> faster graph construction than MiniRAG</p>
+          <p>MoRAG answers multi-hop questions locally. Both systems built graphs from the same 25&nbsp;KB of documents on a OnePlus&nbsp;15.</p>
+          <div class="demo-links">
+            <a href="https://anonymous.4open.science/r/MoRAG-31B4/">Code</a>
+            <a href="https://openreview.net/pdf?id=c8pOKbbPaZ">Paper</a>
+            <a href="ppt/MoRAG-Songguo-Forum.pptx" download>Slides</a>
+          </div>
         </div>
       </article>
     </div>
     <dialog class="demo-player" aria-labelledby="demo-title">
-      <form method="dialog"><strong id="demo-title"></strong><button autofocus>关闭</button></form>
+      <form method="dialog"><strong id="demo-title"></strong><button autofocus>Close</button></form>
       <video controls playsinline></video>
-      <a class="demo-original">在原页面观看</a>
+      <a class="demo-original">View original demo</a>
+      <span class="demo-caption"></span>
     </dialog>
   </section>
 </div>
@@ -180,7 +206,7 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
 <a class="footer-name" href="index.html">Meng Li <span lang="zh">· 李猛</span></a>
 <p>School of Computer Science · Nanjing University</p>
 <div id="footer-text">
-Updated December 17<sup>th</sup> 2026
+Updated December 29<sup>th</sup> 2026
 </div>
 </div>
 </footer>
