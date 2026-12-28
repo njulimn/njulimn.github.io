@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="47 0 68 68" role="img" aria-labelledby="title">
-  <title id="title">Gold EXP.ai · 黄金体验</title>
+  <title id="title">Gold EXP Lab</title>
   <style>
     svg { color: #291B42; }
     @media (prefers-color-scheme: dark) { svg { color: #F4F2FA; } }
@@ -16,9 +16,16 @@
       <path id="feelers" d="M-17-10Q-19-17-25-16M-14-12Q-14-20-19-22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
       <path d="M-13-2C-26-2-23-16-14-16L-7-15Q-4-5-13-2Z"/>
       <circle cx="-17.6" cy="-9.7" r="1.8" fill="#EEA816"/>
-      <path d="M-14-6C-14-30 18-31 21-9Q22-2 2-2Q-14-2-14-6Z" fill="#EEA816"/>
+      <path d="M-14-6C-14-30 18-31 21-9Q22-2 2-2Q-14-2-14-6Z" fill="url(#shell-gold-violet)"/>
       <path d="M-14-6Q-5-4 4-5Q15-5 21-9Q22-2 2-2Q-14-2-14-6Z"/>
       <defs>
+        <linearGradient id="shell-gold-violet" gradientUnits="userSpaceOnUse" x1="11" y1="-22" x2="-4" y2="-7">
+          <stop stop-color="#FFE283"/>
+          <stop offset=".31" stop-color="#F6B519"/>
+          <stop offset=".46" stop-color="#FFCB55"/>
+          <stop offset=".62" stop-color="#C196EC"/>
+          <stop offset="1" stop-color="#8650BE"/>
+        </linearGradient>
         <path id="heart" fill="#291B42" d="M0 5.6C-1.7 4-6 .8-6-2.1C-6-5.7-1.9-6.6 0-3.6C1.9-6.6 6-5.7 6-2.1C6 .8 1.7 4 0 5.6Z"/>
       </defs>
       <use href="#heart" transform="translate(-5.8 -11.8) rotate(-15) scale(.76)"/>
