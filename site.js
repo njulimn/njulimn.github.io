@@ -12,7 +12,17 @@
         if (caption) caption.textContent = link.dataset.caption || '';
         player.querySelector('#demo-title').textContent = title;
         player.querySelector('.demo-original').href = link.href;
+        player.classList.toggle('demo-wide', link.hasAttribute('data-wide'));
         video.setAttribute('aria-label', title);
+        if (link.dataset.captions) {
+          video.crossOrigin = 'anonymous';
+          const track = document.createElement('track');
+          track.kind = 'captions';
+          track.label = 'English';
+          track.srclang = 'en';
+          track.src = link.dataset.captions;
+          video.append(track);
+        }
         video.src = link.dataset.video;
         player.showModal();
         video.play().catch(() => {}); // Native controls and the original page remain available.
@@ -20,6 +30,8 @@
     });
     player.addEventListener('close', () => {
       video.removeAttribute('src');
+      video.querySelector('track')?.remove();
+      video.removeAttribute('crossorigin');
       video.load();
     });
   }
