@@ -9,14 +9,14 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="main.css?v=22795dbf98" type="text/css" />
+<link rel="stylesheet" href="main.css?v=fb5b249bb4" type="text/css" />
 <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css">
 <title> Meng Li · Nanjing University </title>
 <script type="text/x-mathjax-config">
 MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
 </script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML" async></script>
-<script src="site.js?v=cdfceb6e23" defer></script>
+<script src="site.js?v=45654b05a4" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#layout-content">Skip to content</a>
@@ -205,24 +205,39 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
   </ul>
 </aside>
 <section class="home-demos" aria-labelledby="home-demos-heading">
-  <h2 id="home-demos-heading">Recent On-Device Demos</h2>
+  <header class="demos-header">
+    <h2 id="home-demos-heading">Recent On-Device Demos</h2>
+    <button type="button" class="preview-toggle" hidden>Pause previews</button>
+  </header>
   <a href="https://zhihan-jiang.github.io/Crystal/" data-title="Crystal" data-wide
      data-video="https://zhihan-jiang.github.io/Crystal/assets/ryland-demo.mp4"
      data-captions="https://zhihan-jiang.github.io/Crystal/assets/ryland-demo.vtt"
      aria-label="Play Crystal demo, 1 minute 30 seconds">
+    <picture>
+      <source media="(prefers-reduced-motion: no-preference)" srcset="images/demos/crystal.gif">
+      <img src="images/demos/crystal.webp" width="600" height="400" alt="" loading="lazy" decoding="async">
+    </picture>
     <strong>Crystal</strong>
-    <span>AI companion with memory on Android</span>
     <time datetime="PT1M30S">1:30</time>
+    <span>AI companion with memory on Android</span>
   </a>
   <a href="origami/#demo" data-video="origami/assets/origami-demo.mp4" data-title="Origami" aria-label="Play Origami demo, 32 seconds">
+    <picture>
+      <source media="(prefers-reduced-motion: no-preference)" srcset="images/demos/origami.gif">
+      <img src="images/demos/origami.webp" width="600" height="400" alt="" loading="lazy" decoding="async">
+    </picture>
     <strong>Origami</strong>
-    <span>80B MoE · 16 GB RAM · 22.3 tokens/s</span>
     <time datetime="PT32S">0:32</time>
+    <span>80B MoE · 16 GB RAM · 22.3 tokens/s</span>
   </a>
   <a href="research.html#morag" data-video="videos/morag-demo.mp4" data-title="MoRAG" data-caption="Accelerated excerpt" aria-label="Play MoRAG demo, 31 seconds, accelerated excerpt">
+    <picture>
+      <source media="(prefers-reduced-motion: no-preference)" srcset="images/demos/morag.gif">
+      <img src="images/demos/morag.webp" width="600" height="400" alt="" loading="lazy" decoding="async">
+    </picture>
     <strong>MoRAG</strong>
-    <span>Graph RAG on a OnePlus 15</span>
     <time datetime="PT31S">0:31</time>
+    <span>Graph RAG on a OnePlus 15</span>
   </a>
   <dialog class="demo-player" aria-labelledby="demo-title">
     <form method="dialog"><strong id="demo-title"></strong><button autofocus>Close</button></form>

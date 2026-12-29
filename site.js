@@ -1,5 +1,20 @@
 /* Small, progressive enhancements; all content is readable without JavaScript. */
 (() => {
+  const previewToggle = document.querySelector('.preview-toggle');
+  if (previewToggle) {
+    const previews = document.querySelectorAll('.home-demos picture source');
+    const motion = window.matchMedia(previews[0].media);
+    const setPreviews = playing => {
+      previews.forEach(source => { source.media = playing ? 'all' : 'not all'; });
+      previewToggle.classList.toggle('paused', !playing);
+      previewToggle.textContent = playing ? 'Pause previews' : 'Play previews';
+    };
+    setPreviews(motion.matches);
+    previewToggle.hidden = false;
+    previewToggle.addEventListener('click', () => setPreviews(previewToggle.classList.contains('paused')));
+    motion.addEventListener('change', event => setPreviews(event.matches));
+  }
+
   const player = document.querySelector('.demo-player');
   if (player?.showModal) {
     const video = player.querySelector('video');
