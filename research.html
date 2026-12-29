@@ -6,17 +6,11 @@
 <meta name="description" content="Meng Li, Assistant Professor at Nanjing University. Research on on-device agents, foundation models, agent harness, and data systems.">
 <meta name="theme-color" content="#fdfcfb">
 <link rel="icon" type="image/svg+xml" href="images/goldexp-mark.svg?v=14">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="main.css?v=f7e051b866" type="text/css" />
 <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css">
 <title>Research Program · Meng Li · Nanjing University</title>
-<script type="text/x-mathjax-config">
-MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.5/latest.js?config=TeX-MML-AM_CHTML" async></script>
 <script src="site.js?v=aad7beaa8c" defer></script>
+<link rel="stylesheet" href="research-tree.css?v=845c183a5a">
 </head>
 <body>
 <a class="skip-link" href="#layout-content">Skip to content</a>
@@ -189,125 +183,164 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
     </p>
   </header>
 
-  <section class="research-projects" aria-labelledby="projects-heading">
-    <header class="research-section-heading">
-      <h2 id="projects-heading">Research Areas</h2>
-      <a class="demo-jump" href="#demos">On-device demos <span aria-hidden="true">↓</span></a>
-    </header>
-    <ol class="research-project-list">
-      <li class="research-project" id="project-mobile-agent-os">
-        <div class="project-heading"><span class="project-index" aria-hidden="true">01</span><h3>Mobile Agent OS</h3></div>
-        <p>Manage resources, permissions, and task recovery across mobile apps.</p>
-      </li>
-      <li class="research-project" id="project-device-native">
-        <div class="project-heading"><span class="project-index" aria-hidden="true">02</span><h3>Device-Native Foundation Models</h3></div>
-        <p>Design models and inference algorithms together to reduce memory traffic.</p>
-      </li>
-      <li class="research-project" id="project-agent-memory">
-        <div class="project-heading"><span class="project-index" aria-hidden="true">03</span><h3>Lifelong Agent Memory</h3></div>
-        <p>Learn what to remember or forget as user preferences change.</p>
-      </li>
-      <li class="research-project" id="project-vibe-infra">
-        <div class="project-heading"><span class="project-index" aria-hidden="true">04</span><h3>AI-Driven Infrastructure</h3></div>
-        <p>Use agents to build training and inference systems for specific devices.</p>
-      </li>
-      <li class="research-project" id="project-multi-agent">
-        <div class="project-heading"><span class="project-index" aria-hidden="true">05</span><h3>Multi-Agent Scaling</h3></div>
-        <p>Optimize how large groups of agents divide tasks and share information.</p>
-      </li>
-    </ol>
+  <section id="gex-bloom" aria-labelledby="projects-heading">
+    <h2 id="projects-heading" lang="zh-CN">与人共生的端侧智能体</h2>
+    <div class="gex-questions">
+      <button type="button" data-question="0" aria-pressed="false">
+        <strong>The limits of intelligence</strong>
+        <span>What fundamental limits do time, energy and information impose on intelligence?</span>
+      </button>
+      <button type="button" data-question="1" aria-pressed="false">
+        <strong>Learning over a lifetime</strong>
+        <span>How can an agent balance the stability of memory with the flexibility to learn and adapt?</span>
+      </button>
+      <button type="button" data-question="2" aria-pressed="false">
+        <strong>Human–AI symbiosis</strong>
+        <span>How can people and AI coevolve in ways that strengthen human agency and well-being?</span>
+      </button>
+    </div>
+    <div class="gex-art" lang="zh-CN" hidden>
+      <svg role="group" class="gex-canvas" aria-label="黄金体验与三个科学问题相连">
+  <defs>
+   <linearGradient id="gex-shell" gradientUnits="userSpaceOnUse" x1="11" y1="-22" x2="-4" y2="-7">
+     <stop stop-color="color-mix(in srgb,var(--yellow) 53%,var(--background))"/><stop offset=".31" stop-color="var(--ge-au)"/><stop offset=".48" stop-color="var(--yellow)"/><stop offset=".72" stop-color="color-mix(in srgb,var(--purple) 52%,var(--background))"/><stop offset="1" stop-color="var(--purple)"/>
+   </linearGradient>
+   <path id="gex-heart-form" d="M0 5.6C-1.7 4-6 .8-6-2.1C-6-5.7-1.9-6.6 0-3.6C1.9-6.6 6-5.7 6-2.1C6 .8 1.7 4 0 5.6Z"/>
+   <linearGradient id="gex-silk" x1=".9" y1=".1" x2=".35" y2="1">
+    <stop stop-color="var(--background)" stop-opacity=".98"/>
+    <stop offset=".36" stop-color="var(--yellow)" stop-opacity=".64"/>
+    <stop offset=".66" stop-color="var(--background)" stop-opacity=".8"/>
+    <stop offset="1" stop-color="var(--purple)" stop-opacity=".48"/>
+   </linearGradient>
+   <g id="gex-membrane" stroke-width=".65" stroke="color-mix(in srgb,var(--ge-au) 65%,var(--purple))">
+    <path d="M0 0Q13-8 29-6C41-4 40 6 29 8C15 10 6 4 0 0Z" fill="url(#gex-silk)"/>
+    <path d="M0 0Q18-3 37 1M11-1L21-6M14-1L23 4L33 6M23 4L27 8M24-1L29-6" stroke-width=".46" opacity=".73" fill="none"/>
+   </g>
+   <g id="gex-word" fill="var(--ge-violet)" fill-rule="evenodd">
+    <path d="M2 4H13.5V0H17.7V4H30.3V0H34.5V4H46L44 7.5H34.5V11.5H48L46 15H26V18.5H43V35H5V18.5H22V15H0V11.5H13.5V7.5H2ZM17.7 7.5V11.5H30.3V7.5ZM9.2 21.8V25H22V21.8ZM26 21.8V25H38.8V21.8ZM9.2 28.3V31.7H22V28.3ZM26 28.3V31.7H38.8V28.3ZM15 37H23L10 44H1ZM25 37H33L47 44H38Z"/>
+    <path transform="translate(70)" d="M0 14L21 0H27L48 14V19L24 4L0 19ZM10 15H38L36 18.8H26.2V24H45L43 27.8H26.2V39H47L45 43H1V39H21.8V27.8H3V24H21.8V18.8H10ZM7 30H12L16.5 37H11.5ZM36 30H41L36.5 37H31.5Z"/>
+    <path transform="translate(140)" d="M12 0H17L10.5 12V44H6.2V20L0 28V21ZM15 10H29.3V0H33.7V10H48L46 14H37Q41 25 48 31V37Q38 30 33.7 16V33.5H41V37.3H33.7V44H29.3V37.3H22V33.5H29.3V16Q25 30 14 37V31Q21 25 25.5 14H15Z"/>
+    <path transform="translate(210)" d="M1 2H17L15 20H19L17 39Q16.5 44 11 44H6L4 40H10.5Q12.6 40 12.8 38L14.1 24H1L3 9H7L5.4 20H11L12.5 6H1ZM0 31L11 28V32L0 35ZM19 13L31 0H36L48 13V19L33.5 4L19 19ZM25 16H42L40 20H25ZM21 24H25.3L28.5 36H24.2ZM29.5 23H33.8L36.5 34H32.2ZM43.5 23H48L42 39H48L46 43H19V39H37.5Z"/>
+   </g>
+  </defs>
+  <g class="gex-lines"></g>
+  <g class="gex-sign cursor-interaction" fill="var(--ge-violet)">
+   <circle class="gex-wheel-target" r="78" fill="transparent" tabindex="0" role="button" aria-label="暂停动画"><title>暂停动画</title></circle>
+   <g transform="translate(0 5.8) scale(1.48)">
+    <g class="gex-wheel">
+      <circle r="16" stroke="var(--ge-violet)" stroke-width="9.5" fill="none"/>
+      <circle r="16" stroke="var(--ge-au)" stroke-width="9.5" fill="none" stroke-dasharray="18 84" transform="rotate(18)"/>
+    </g>
+   </g>
+   <use href="#gex-word" transform="translate(-72.2 49) scale(.56)"/>
+   <g class="gex-beetle" transform="translate(0 -49) scale(-1.8 1.8) translate(0 12)">
+    <ellipse cx="0" cy="-11" rx="24" ry="15" fill="transparent"/>
+    <g class="gex-back-wing" opacity="0">
+     <use href="#gex-membrane"/>
+    </g>
+    <g class="gex-feet" stroke="var(--ge-violet)" fill="none" stroke-linejoin="round">
+     <path opacity=".55" stroke-width="1.35"/>
+     <path stroke-width="2"/>
+    </g>
+    <g class="gex-head">
+     <g fill="none" stroke="var(--ge-violet)" stroke-width="2.25">
+      <path class="gex-feeler-a" d="M-17-10Q-19-17-25-16"/>
+      <path class="gex-feeler-b" d="M-14-12Q-14-20-19-22"/>
+     </g>
+     <path d="M-13-2C-26-2-23-16-14-16L-7-15Q-4-5-13-2Z"/>
+     <ellipse class="gex-eye" cx="-17.6" cy="-9.7" rx="1.95" ry="2.1" fill="var(--ge-au)"/>
+    </g>
+    <g class="gex-belly">
+     <path d="M-14-6Q-13-14 0-14C12-14 21-11 21-7Q20-1 3-1Q-9-1-14-6Z"/>
+     <path d="M-2-4Q0-8-1-13M5-4Q8-8 6-13M12-5Q15-8 13-12" stroke="var(--purple)" stroke-opacity=".55" fill="none" stroke-width="1.1"/>
+    </g>
+    <g class="gex-front-wing" opacity="0">
+     <use href="#gex-membrane"/>
+    </g>
+    <g class="gex-covers">
+     <path d="M-14-6C-14-30 18-31 21-9Q22-2 2-2Q-14-2-14-6Z" fill="url(#gex-shell)"/>
+     <path d="M-10-17C-6-24 3-26 9-23Q-1-23-10-17Z" fill="var(--background)" opacity=".52"/>
+     <path d="M-14-6Q-5-4 4-5Q15-5 21-9Q22-2 2-2Q-14-2-14-6Z"/>
+     <g class="gex-heart-node cursor-interaction" data-heart="0" transform="translate(11 -12.3) rotate(17) scale(.77)"><use href="#gex-heart-form"/><circle r="7" fill="transparent"/></g>
+     <g class="gex-heart-node cursor-interaction" data-heart="1" transform="translate(2 -18) rotate(6) scale(.67)"><use href="#gex-heart-form"/><circle r="7" fill="transparent"/></g>
+     <g class="gex-heart-node cursor-interaction" data-heart="2" transform="translate(-5.8 -11.8) rotate(-15) scale(.76)"><use href="#gex-heart-form"/><circle r="7" fill="transparent"/></g>
+    </g>
+   </g>
+  </g>
+</svg>
+    </div>
+    <noscript>
+      <p lang="zh-CN">生成式 Infra、端侧原生模型、模型终身进化、情感与心理健康、跨设备群体智能。三个交叉课题为端侧混合具身基模、长期记忆与遗忘、端侧智能原生 OS。</p>
+    </noscript>
   </section>
+  <script src="research-tree.js?v=d0515f9eb2" defer></script>
 
-  <section class="research-roadmap" aria-labelledby="roadmap-heading">
+  <section class="selected-work" id="demos" aria-labelledby="demo-heading">
     <header class="research-section-heading">
-      <h2 id="roadmap-heading">Technical Roadmap</h2>
+      <h2 id="demo-heading">Selected Work</h2>
+      <a href="publication.html">All publications <span aria-hidden="true">→</span></a>
     </header>
-    <figure class="research-framework" aria-labelledby="roadmap-heading" aria-describedby="framework-caption">
-      <figcaption id="framework-caption" class="framework-summary">
-        <span>Smartphones · Edge Devices · Robots</span>
-        <span>Latency · Memory · Energy · Privacy</span>
-      </figcaption>
-      <div class="architecture-stack">
-        <section class="architecture-layer" aria-labelledby="foundation-layer">
-          <h3 id="foundation-layer">Model Training and Inference</h3>
-          <div class="research-module">
-            <h4>Device-Native Architectures and MoE</h4>
-            <a href="#origami">Origami <span>· Demo</span></a>
-            <a href="https://doi.org/10.1109/ISCA66397.2026.00099">SMoE <span>· ISCA ’26</span></a>
-          </div>
-          <div class="research-module">
-            <h4>Continual Learning</h4>
-            <a href="https://doi.org/10.1145/3689031.3717472">VaLoRA <span>· EuroSys ’25</span></a>
-          </div>
-          <p class="layer-focus"><span>Open direction</span>Distillation and alignment</p>
-        </section>
-
-        <section class="architecture-layer architecture-runtime" aria-labelledby="runtime-layer">
-          <h3 id="runtime-layer">Mobile Agent OS</h3>
-          <div class="research-module">
-            <h4>Lifelong Memory</h4>
-            <a href="https://openreview.net/pdf?id=c8pOKbbPaZ">MoRAG <span>· ICLR ’27</span></a>
-            <a href="https://arxiv.org/abs/2607.14661">SmartRAG <span>· Preprint</span></a>
-          </div>
-          <div class="research-module">
-            <h4>Tool Access</h4>
-            <a href="https://doi.org/10.1145/3828523.3857007">MCP Gateway <span>· ATC ’26</span></a>
-          </div>
-          <p class="layer-focus"><span>Open direction</span>Runtime, scheduling and permissions</p>
-        </section>
-
-        <section class="architecture-layer" aria-labelledby="application-layer">
-          <h3 id="application-layer">Coordination and Applications</h3>
-          <div class="research-module">
-            <h4>Large-Scale Agent Coordination</h4>
-            <a href="publication.html#quadruped-coordination">Quadruped Coordination <span>· CoRL ’26</span></a>
-          </div>
-          <div class="research-module">
-            <h4>Context Awareness and Affective Interaction</h4>
-            <a href="https://doi.org/10.1145/3798063.3837325">MobileOC <span>· UbiComp SRC ’26</span></a>
-          </div>
-          <p class="layer-focus"><span>Open direction</span>Intelligent real-time interaction</p>
-        </section>
-      </div>
-    </figure>
-  </section>
-
-  <section id="demos" aria-labelledby="demo-heading">
-    <header class="research-section-heading">
-      <h2 id="demo-heading">On-Device Demos</h2>
-    </header>
-    <div class="research-demos">
-      <article id="origami">
-        <a class="demo-preview" href="origami/#demo" data-video="origami/assets/origami-demo.mp4" data-title="Origami" aria-label="Play the Origami demo, 32 seconds">
-          <img src="images/origami-demo.jpg" width="448" height="682" alt="">
-          <time datetime="PT32S">0:32</time>
-        </a>
-        <div class="demo-details">
-          <h3>Origami</h3>
-          <p class="demo-result"><strong>22.3 tokens/s</strong> average decoding speed</p>
-          <p>Origami runs an <strong>80B MoE</strong> model locally on a OnePlus&nbsp;15T with <strong>16&nbsp;GB of RAM</strong>, using a 3&nbsp;GiB expert cache.</p>
-          <div class="demo-links">
-            <a href="origami/">Project</a>
+    <div class="work-groups">
+      <section class="work-group" aria-labelledby="work-limits">
+        <h3 id="work-limits">The limits of intelligence</h3>
+        <article id="origami">
+          <h4>Origami <small>Preprint</small></h4>
+          <p>Origami decodes an 80B MoE model at an average of <strong>22.3 tokens/s</strong> on a OnePlus&nbsp;15T with 16&nbsp;GB of RAM and a 3&nbsp;GiB expert cache.</p>
+          <div class="work-links">
             <a href="https://mengmeng1993u-origami.static.hf.space/origami-preprint.pdf">Paper</a>
+            <a href="origami/">Project</a>
+            <a href="origami/#demo" data-video="origami/assets/origami-demo.mp4" data-title="Origami" aria-label="Play the Origami demo, 32 seconds">Demo <time datetime="PT32S">0:32</time></a>
           </div>
-        </div>
-      </article>
-      <article id="morag">
-        <a class="demo-preview" href="https://anonymous.4open.science/r/MoRAG-31B4/morag-demo.mp4" data-video="videos/morag-demo.mp4" data-title="MoRAG" data-caption="Accelerated excerpt" aria-label="Play the MoRAG demo, 31 seconds, accelerated excerpt">
-          <img src="images/morag-demo.jpg" width="448" height="976" alt="">
-          <time datetime="PT31S">0:31</time>
-        </a>
-        <div class="demo-details">
-          <h3>MoRAG</h3>
-          <p class="demo-result"><strong>13.77×</strong> faster graph construction than MiniRAG</p>
-          <p>MoRAG answers multi-hop questions locally. Both systems built graphs from the same 25&nbsp;KB of documents on a OnePlus&nbsp;15.</p>
-          <div class="demo-links">
-            <a href="https://anonymous.4open.science/r/MoRAG-31B4/"><i class="fa fa-github" aria-hidden="true"></i>&nbsp;Code</a>
+        </article>
+        <article id="smoe">
+          <h4>SMoE <small>ISCA ’26</small></h4>
+          <p>Expert substitution helps mixture-of-experts models run on edge devices.</p>
+          <div class="work-links"><a href="https://doi.org/10.1109/ISCA66397.2026.00099">Paper</a></div>
+        </article>
+        <article id="valora">
+          <h4>VaLoRA <small>EuroSys ’25</small></h4>
+          <p>LoRA adapters let different vision applications share a multimodal model.</p>
+          <div class="work-links"><a href="https://doi.org/10.1145/3689031.3717472">Paper</a></div>
+        </article>
+      </section>
+
+      <section class="work-group" aria-labelledby="work-learning">
+        <h3 id="work-learning">Learning over a lifetime</h3>
+        <article id="morag">
+          <h4>MoRAG <small>ICLR ’27</small></h4>
+          <p>MoRAG answers multi-hop questions locally. On a OnePlus&nbsp;15, it built a graph from 25&nbsp;KB of documents <strong>13.77× faster</strong> than MiniRAG.</p>
+          <div class="work-links">
             <a href="https://openreview.net/pdf?id=c8pOKbbPaZ">Paper</a>
+            <a href="https://anonymous.4open.science/r/MoRAG-31B4/">Code</a>
             <a href="ppt/MoRAG-Songguo-Forum.pptx" download>Slides</a>
+            <a href="https://anonymous.4open.science/r/MoRAG-31B4/morag-demo.mp4" data-video="videos/morag-demo.mp4" data-title="MoRAG" data-caption="Accelerated excerpt" aria-label="Play the MoRAG demo, 31 seconds, accelerated excerpt">Demo <time datetime="PT31S">0:31</time></a>
           </div>
-        </div>
-      </article>
+        </article>
+        <article id="smartrag">
+          <h4>SmartRAG <small>Preprint</small></h4>
+          <p>Graph-based retrieval lets a mobile device find related information in local documents.</p>
+          <div class="work-links"><a href="https://arxiv.org/abs/2607.14661">Paper</a></div>
+        </article>
+        <article id="quadruped-work">
+          <h4>Quadruped coordination <small>CoRL ’26</small></h4>
+          <p>Quadruped robots learn to coordinate by discovering new skills over time.</p>
+          <div class="work-links"><a href="publication.html#quadruped-coordination">Publication</a></div>
+        </article>
+      </section>
+
+      <section class="work-group" aria-labelledby="work-symbiosis">
+        <h3 id="work-symbiosis">Human–AI symbiosis</h3>
+        <article id="mobileoc">
+          <h4>MobileOC <small>UbiComp SRC ’26</small></h4>
+          <p>An on-device companion uses sensor data to adapt its responses to a person’s surroundings.</p>
+          <div class="work-links"><a href="https://doi.org/10.1145/3798063.3837325">Paper</a></div>
+        </article>
+        <article id="mcp-gateway">
+          <h4>MCP Gateway <small>ATC ’26</small></h4>
+          <p>Agents use a shared gateway to access tools for tasks people delegate to them.</p>
+          <div class="work-links"><a href="https://doi.org/10.1145/3828523.3857007">Paper</a></div>
+        </article>
+      </section>
     </div>
     <dialog class="demo-player" aria-labelledby="demo-title">
       <form method="dialog"><strong id="demo-title"></strong><button autofocus>Close</button></form>
