@@ -6,11 +6,11 @@
 <meta name="description" content="Meng Li, Assistant Professor at Nanjing University. Research on on-device agents, foundation models, agent harness, and data systems.">
 <meta name="theme-color" content="#fdfcfb">
 <link rel="icon" type="image/svg+xml" href="images/goldexp-mark.svg?v=14">
-<link rel="stylesheet" href="main.css?v=fb5b249bb4" type="text/css" />
+<link rel="stylesheet" href="main.css?v=11bbcd3ada" type="text/css" />
 <link rel="stylesheet" href="font-awesome/css/font-awesome.min.css">
 <title>Research Program · Meng Li · Nanjing University</title>
 <script src="site.js?v=45654b05a4" defer></script>
-<link rel="stylesheet" href="research-tree.css?v=845c183a5a">
+<link rel="stylesheet" href="research-tree.css?v=4215f2c638">
 </head>
 <body>
 <a class="skip-link" href="#layout-content">Skip to content</a>
@@ -275,23 +275,79 @@
   </section>
   <script src="research-tree.js?v=d0515f9eb2" defer></script>
 
-  <section class="selected-work" id="demos" aria-labelledby="demo-heading">
+  <section class="project-showcase" id="demos" aria-labelledby="demo-heading">
     <header class="research-section-heading">
-      <h2 id="demo-heading">Selected Work</h2>
-      <a href="publication.html">All publications <span aria-hidden="true">→</span></a>
+      <h2 id="demo-heading">Research Projects</h2>
     </header>
     <div class="work-groups">
-      <section class="work-group" aria-labelledby="work-limits">
-        <h3 id="work-limits">The limits of intelligence</h3>
+      <section class="work-group" aria-labelledby="on-device-inference">
+        <h3 id="on-device-inference">On-Device Inference</h3>
         <article id="origami">
           <h4>Origami <small>Preprint</small></h4>
-          <p>Origami decodes an 80B MoE model at an average of <strong>22.3 tokens/s</strong> on a OnePlus&nbsp;15T with 16&nbsp;GB of RAM and a 3&nbsp;GiB expert cache.</p>
+          <p>On a OnePlus&nbsp;15T with 16&nbsp;GB of RAM, Origami runs an 80B MoE model at an average of <strong>22.3 tokens/s</strong> with a 3&nbsp;GiB expert cache.</p>
           <div class="work-links">
             <a href="https://mengmeng1993u-origami.static.hf.space/origami-preprint.pdf">Paper</a>
             <a href="origami/">Project</a>
             <a href="origami/#demo" data-video="origami/assets/origami-demo.mp4" data-title="Origami" aria-label="Play the Origami demo, 32 seconds">Demo <time datetime="PT32S">0:32</time></a>
           </div>
         </article>
+      </section>
+      <section class="work-group" aria-labelledby="on-device-memory">
+        <h3 id="on-device-memory">On-Device Memory</h3>
+        <article id="morag">
+          <h4>MoRAG <small>ICLR ’27</small></h4>
+          <p>MoRAG answers multi-hop questions locally. On a OnePlus&nbsp;15, it built a graph from 25&nbsp;KB of documents <strong>13.77× faster</strong> than MiniRAG.</p>
+          <div class="work-links">
+            <a href="https://openreview.net/pdf?id=c8pOKbbPaZ">Paper</a>
+            <a href="https://anonymous.4open.science/r/MoRAG-31B4/">Code</a>
+            <a href="ppt/MoRAG-Songguo-Forum.pptx" download>Slides</a>
+            <a href="https://anonymous.4open.science/r/MoRAG-31B4/morag-demo.mp4" data-video="videos/morag-demo.mp4" data-title="MoRAG" data-caption="Accelerated excerpt" aria-label="Play the MoRAG demo, 31 seconds, accelerated excerpt">Demo <time datetime="PT31S">0:31</time></a>
+          </div>
+        </article>
+      </section>
+      <section class="work-group" aria-labelledby="personal-agent">
+        <h3 id="personal-agent">Personal Agent</h3>
+        <article id="crystal">
+          <h4>Crystal <small>Android</small></h4>
+          <p>Crystal remembers plans across chats. In a new conversation, the Android companion recalls the time and place of a stargazing trip.</p>
+          <div class="work-links">
+            <a href="https://zhihan-jiang.github.io/Crystal/">Project</a>
+            <a href="https://zhihan-jiang.github.io/Crystal/#demo" data-title="Crystal" data-wide
+               data-video="https://zhihan-jiang.github.io/Crystal/assets/ryland-demo.mp4"
+               data-captions="https://zhihan-jiang.github.io/Crystal/assets/ryland-demo.vtt"
+               aria-label="Play Crystal demo, 1 minute 30 seconds">Demo <time datetime="PT1M30S">1:30</time></a>
+          </div>
+        </article>
+      </section>
+      <section class="work-group" aria-labelledby="mobile-native-agent-os">
+        <h3 id="mobile-native-agent-os">Mobile-Native Agent OS</h3>
+        <article id="ruyi">
+          <h4>Ruyi <span lang="zh">如意</span> <small>Android prototype</small></h4>
+          <p>Ruyi uses local rules to operate other Android apps. In Tencent Meeting, it fills in the title and time, then leaves the draft for you to confirm.</p>
+          <div class="work-links">
+            <a href="videos/ruyi-demo.mp4" data-title="Ruyi · 如意" data-video="videos/ruyi-demo.mp4"
+               data-captions="videos/ruyi-en.vtt" data-caption="Android 15 emulator"
+               aria-label="Play Ruyi 如意 demo, 28 seconds, Android emulator">Demo <time datetime="PT28S">0:28</time></a>
+          </div>
+        </article>
+      </section>
+    </div>
+    <dialog class="demo-player" aria-labelledby="demo-title">
+      <form method="dialog"><strong id="demo-title"></strong><button autofocus>Close</button></form>
+      <video controls playsinline></video>
+      <a class="demo-original">View original demo</a>
+      <span class="demo-caption"></span>
+    </dialog>
+  </section>
+
+  <section class="selected-work" aria-labelledby="selected-heading">
+    <header class="research-section-heading">
+      <h2 id="selected-heading">Selected Publications</h2>
+      <a href="publication.html">All publications <span aria-hidden="true">→</span></a>
+    </header>
+    <div class="work-groups">
+      <section class="work-group" aria-labelledby="work-limits">
+        <h3 id="work-limits">The limits of intelligence</h3>
         <article id="smoe">
           <h4>SMoE <small>ISCA ’26</small></h4>
           <p>Expert substitution helps mixture-of-experts models run on edge devices.</p>
@@ -306,16 +362,6 @@
 
       <section class="work-group" aria-labelledby="work-learning">
         <h3 id="work-learning">Learning over a lifetime</h3>
-        <article id="morag">
-          <h4>MoRAG <small>ICLR ’27</small></h4>
-          <p>MoRAG answers multi-hop questions locally. On a OnePlus&nbsp;15, it built a graph from 25&nbsp;KB of documents <strong>13.77× faster</strong> than MiniRAG.</p>
-          <div class="work-links">
-            <a href="https://openreview.net/pdf?id=c8pOKbbPaZ">Paper</a>
-            <a href="https://anonymous.4open.science/r/MoRAG-31B4/">Code</a>
-            <a href="ppt/MoRAG-Songguo-Forum.pptx" download>Slides</a>
-            <a href="https://anonymous.4open.science/r/MoRAG-31B4/morag-demo.mp4" data-video="videos/morag-demo.mp4" data-title="MoRAG" data-caption="Accelerated excerpt" aria-label="Play the MoRAG demo, 31 seconds, accelerated excerpt">Demo <time datetime="PT31S">0:31</time></a>
-          </div>
-        </article>
         <article id="smartrag">
           <h4>SmartRAG <small>Preprint</small></h4>
           <p>Graph-based retrieval lets a mobile device find related information in local documents.</p>
@@ -330,17 +376,6 @@
 
       <section class="work-group" aria-labelledby="work-symbiosis">
         <h3 id="work-symbiosis">Human–AI symbiosis</h3>
-        <article id="crystal">
-          <h4>Crystal <small>Android</small></h4>
-          <p>Crystal is an AI companion that remembers plans across chats. In a new conversation, it recalls when and where to go stargazing.</p>
-          <div class="work-links">
-            <a href="https://zhihan-jiang.github.io/Crystal/">Project</a>
-            <a href="https://zhihan-jiang.github.io/Crystal/#demo" data-title="Crystal" data-wide
-               data-video="https://zhihan-jiang.github.io/Crystal/assets/ryland-demo.mp4"
-               data-captions="https://zhihan-jiang.github.io/Crystal/assets/ryland-demo.vtt"
-               aria-label="Play Crystal demo, 1 minute 30 seconds">Demo <time datetime="PT1M30S">1:30</time></a>
-          </div>
-        </article>
         <article id="mobileoc">
           <h4>MobileOC <small>UbiComp SRC ’26</small></h4>
           <p>An on-device companion uses sensor data to adapt its responses to a person’s surroundings.</p>
@@ -353,12 +388,6 @@
         </article>
       </section>
     </div>
-    <dialog class="demo-player" aria-labelledby="demo-title">
-      <form method="dialog"><strong id="demo-title"></strong><button autofocus>Close</button></form>
-      <video controls playsinline></video>
-      <a class="demo-original">View original demo</a>
-      <span class="demo-caption"></span>
-    </dialog>
   </section>
 </div>
 </main>

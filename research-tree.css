@@ -83,23 +83,32 @@
 #gex-bloom .gex-sign{touch-action:manipulation}
 #gex-bloom[data-stop] .gex-canvas *{transition:none!important}
 
-/* Group the projects by the three research questions, in the same order as the tree. */
 @media (min-width:901px) {
   .research-page #gex-bloom{grid-template-rows:1fr auto auto 1fr}
   .research-page #gex-bloom h2{grid-row:2}
   .research-page #gex-bloom .gex-questions{grid-row:3;gap:clamp(16px,2.35vh,26px)}
   .research-page #gex-bloom .gex-art{grid-row:1/-1}
 }
-.selected-work .research-section-heading{margin-bottom:16px}
+.research-page .research-section-heading{margin-bottom:14px}
 .selected-work .research-section-heading a{font-size:13px}
 .work-groups {
   display:grid;
   grid-template-columns:repeat(3,minmax(0,1fr));
   column-gap:clamp(24px,3.7vw,54px);
 }
+/* The four projects match the demo order on Home. Publications follow the tree. */
+.project-showcase .work-groups {
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:0 clamp(18px,2.2vw,32px);
+}
+.project-showcase .work-group { display:flex; flex-direction:column }
+.project-showcase article { flex:1 }
+.project-showcase .work-links { column-gap:12px }
+.project-showcase h4 span { font-size:13px; font-weight:400; margin-left:-6px }
+.project-showcase h3 { scroll-margin-top:20px }
 .work-group { --group-color:#795791; min-width:0 }
-.work-group:nth-child(2) { --group-color:#a37a30 }
-.work-group:nth-child(3) { --group-color:#34776e }
+.selected-work .work-group:nth-child(2) { --group-color:#a37a30 }
+.selected-work .work-group:nth-child(3) { --group-color:#34776e }
 .work-group h3 {
   border-top:2px solid color-mix(in srgb,var(--group-color) 64%,var(--paper));
   margin:0; padding:11px 0 3px; font-size:16px;
@@ -118,9 +127,15 @@
 .work-links a { display:inline-flex; align-items:center; gap:4px; padding:3px 0 }
 .work-links [data-video]::before { content:""; border-block:4px solid transparent; border-left:6px solid currentColor; margin-right:2px }
 .work-links time { color:var(--muted); font-size:12px; font-variant-numeric:tabular-nums }
+@media (max-width:1090px){
+  .project-showcase .work-groups { grid-template-columns:repeat(2,minmax(0,1fr)); row-gap:10px }
+}
+@media (max-width:640px){
+  .project-showcase .work-groups { grid-template-columns:1fr }
+}
 @media (min-width:821px){
   @supports(grid-template-rows:subgrid){
-    .work-group { display:grid; grid-row:span 4; grid-template-rows:subgrid }
+    .selected-work .work-group { display:grid; grid-row:span 3; grid-template-rows:subgrid }
   }
 }
 @media (max-width:820px){
