@@ -209,23 +209,16 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
     <h2 id="home-demos-heading">Recent On-Device Demos</h2>
     <button type="button" class="preview-toggle" hidden>Pause previews</button>
   </header>
-  <a href="origami/#demo" data-video="origami/assets/origami-demo.mp4" data-title="Origami" aria-label="Play Origami demo, 32 seconds">
+  <a href="research.html#ruyi" data-title="Ruyi · 如意" data-video="videos/ruyi-demo.mp4"
+     data-captions="videos/ruyi-en.vtt" data-caption="Android 15 emulator"
+     aria-label="Play Ruyi 如意 on-device agent demo, 28 seconds, Android emulator">
     <picture>
-      <source media="(prefers-reduced-motion: no-preference)" srcset="images/demos/origami.gif">
-      <img src="images/demos/origami.webp" width="600" height="400" alt="" loading="lazy" decoding="async">
+      <source media="(prefers-reduced-motion: no-preference)" srcset="images/demos/ruyi.gif">
+      <img src="images/demos/ruyi.webp" width="480" height="320" alt="" loading="lazy" decoding="async">
     </picture>
-    <strong>Origami</strong>
-    <time datetime="PT32S">0:32</time>
-    <span>80B MoE · 16&nbsp;GB · 22.3&nbsp;tokens/s</span>
-  </a>
-  <a href="research.html#morag" data-video="videos/morag-demo.mp4" data-title="MoRAG" data-caption="Accelerated excerpt" aria-label="Play MoRAG demo, 31 seconds, accelerated excerpt">
-    <picture>
-      <source media="(prefers-reduced-motion: no-preference)" srcset="images/demos/morag.gif">
-      <img src="images/demos/morag.webp" width="600" height="400" alt="" loading="lazy" decoding="async">
-    </picture>
-    <strong>MoRAG</strong>
-    <time datetime="PT31S">0:31</time>
-    <span>Graph RAG on a OnePlus 15</span>
+    <strong>Ruyi <bdi lang="zh">如意</bdi></strong>
+    <time datetime="PT28S">0:28</time>
+    <span>On-device agent demo</span>
   </a>
   <a href="https://zhihan-jiang.github.io/Crystal/" data-title="Crystal" data-wide
      data-video="https://zhihan-jiang.github.io/Crystal/assets/ryland-demo.mp4"
@@ -239,16 +232,25 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
     <time datetime="PT1M30S">1:30</time>
     <span>Memory across chats on Android</span>
   </a>
-  <a href="research.html#ruyi" data-title="Ruyi · 如意" data-video="videos/ruyi-demo.mp4"
-     data-captions="videos/ruyi-en.vtt" data-caption="Android 15 emulator"
-     aria-label="Play Ruyi 如意 demo, 28 seconds, Android emulator">
+  <a href="research.html#morag" data-video="videos/morag-demo.mp4" data-title="MoRAG" data-caption="Accelerated excerpt" aria-label="Play MoRAG demo, 31 seconds, accelerated excerpt">
     <picture>
-      <source media="(prefers-reduced-motion: no-preference)" srcset="images/demos/ruyi.gif">
-      <img src="images/demos/ruyi.webp" width="480" height="320" alt="" loading="lazy" decoding="async">
+      <source media="(prefers-reduced-motion: no-preference)" srcset="images/demos/morag.gif">
+      <img src="images/demos/morag.webp" width="600" height="400" alt="" loading="lazy" decoding="async">
     </picture>
-    <strong>Ruyi <bdi lang="zh">如意</bdi></strong>
-    <time datetime="PT28S">0:28</time>
-    <span>Drafting a Tencent Meeting invite</span>
+    <strong>MoRAG</strong>
+    <time datetime="PT31S">0:31</time>
+    <span>Graph RAG on a OnePlus 15</span>
+  </a>
+  <a href="origami/#demo" data-title="Origami" data-wide
+     data-video="origami/assets/origami-demo.mp4?v=5750105c43"
+     aria-label="Play Origami demo, 1 minute 3 seconds">
+    <picture>
+      <source media="(prefers-reduced-motion: no-preference)" srcset="images/demos/origami.gif?v=45304e711a">
+      <img src="images/demos/origami.webp?v=55a79278f2" width="600" height="400" alt="" loading="lazy" decoding="async">
+    </picture>
+    <strong>Origami</strong>
+    <time datetime="PT1M3S">1:03</time>
+    <span>80B code generation · 55.2&nbsp;tokens/s</span>
   </a>
   <dialog class="demo-player" aria-labelledby="demo-title">
     <form method="dialog"><strong id="demo-title"></strong><button autofocus>Close</button></form>
@@ -274,7 +276,7 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
 <li><p><time class="news-date" datetime="2025-03">03 / 2025</time><span>Congrats to Guoying for his ICDE 2025 cloud sync paper!</span></p></li>
 <li><p><time class="news-date" datetime="2025-01">01 / 2025</time><span>Congrats to Liang Mi for his VaLoRA paper accepted by EuroSys 2025!</span></p></li></ul></details></section>
 <h2 id="preprints-heading">Preprints</h2><ul class="publication-list">
-<li><p><span class="venue">[Preprint]</span><span class="paper-title"><a href="https://huggingface.co/spaces/MengMeng1993U/Origami">Origami: 80B MoE Decoding at 20+ Tokens/s on Smartphones and Beyond</a></span><span class="paper-authors">Siyuan Tong, <b>Meng Li</b>, Chengmeng Wang, Xinchen Lin, Mingxin Li, Keran Li, Haipeng Dai, Lei Yuan, Wei Wang, Fan Wu, Fu Xiao and Guihai Chen.</span> <span class="paper-citation">Preprint, 2026. <span class="paper-resources"><a href="https://mengmeng1993u-origami.static.hf.space/origami-preprint.pdf" aria-label="Origami PDF"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>PDF</a> <a href="https://mengmeng1993u-origami.static.hf.space/assets/origami-demo.mp4" aria-label="Origami on-device demo"><i class="fa fa-play-circle-o" aria-hidden="true"></i>Demo</a></span></span></p></li>
+<li><p><span class="venue">[Preprint]</span><span class="paper-title"><a href="https://huggingface.co/spaces/MengMeng1993U/Origami">Origami: 80B MoE Decoding at 20+ Tokens/s on Smartphones and Beyond</a></span><span class="paper-authors">Siyuan Tong, <b>Meng Li</b>, Chengmeng Wang, Xinchen Lin, Mingxin Li, Keran Li, Haipeng Dai, Lei Yuan, Wei Wang, Fan Wu, Fu Xiao and Guihai Chen.</span> <span class="paper-citation">Preprint, 2026. <span class="paper-resources"><a href="https://mengmeng1993u-origami.static.hf.space/origami-preprint.pdf" aria-label="Origami PDF"><i class="fa fa-file-pdf-o" aria-hidden="true"></i>PDF</a> <a href="origami/assets/origami-demo.mp4?v=5750105c43" aria-label="Origami on-device demo"><i class="fa fa-play-circle-o" aria-hidden="true"></i>Demo</a></span></span></p></li>
 <li><p><span class="venue">[Preprint]</span><span class="paper-title"><a href="https://arxiv.org/abs/2607.14661">SmartRAG: Native Graph-Based RAG for Mobile Device</a></span><span class="paper-authors">Zhihan Jiang, <b>Meng Li</b>, Shenghao Liu, Keran Li, Ruiben Zhou, Wei Wang, Xianjun Deng, Shuai Wang, Haipeng Dai.</span> <span class="paper-citation">arXiv preprint arXiv:2607.14661, 2026.</span></p></li>
 </ul>
 <h2 id="publications-heading">Selected Publications<a class="section-link" href="publication.html">Full list</a></h2><ul class="publication-list">
@@ -291,7 +293,7 @@ MathJax.Hub.Config({ TeX: { equationNumbers: { autoNumber: "AMS" } } });
 <a class="footer-name" href="index.html">Meng Li <span lang="zh">· 李猛</span></a>
 <p>School of Computer Science · Nanjing University</p>
 <div id="footer-text">
-Updated December 30<sup>th</sup> 2026
+Updated January 1<sup>st</sup> 2027
 </div>
 </div>
 <aside class="visitor-stats" aria-label="Visitor map">
